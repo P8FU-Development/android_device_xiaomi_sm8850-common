@@ -3,8 +3,10 @@
 <resources>
     <string name="thermal_settings_title">Температурные режимы</string>
     <string name="thermal_automatic">Автоматическое управление температурой</string>
-    <string name="thermal_automatic_summary">Система выбирает температурный режим по текущей активности.</string>
+    <string name="thermal_automatic_summary">Система автоматически переключает температурные режимы при смене активности.</string>
     <string name="thermal_current_scene">Текущий режим</string>
+    <string name="thermal_scenarios_title">Автоматические сценарии</string>
+    <string name="thermal_scenarios_summary">Звонки, навигация, видео, видеозвонки, камера, игры и зарядка.</string>
     <string name="scene_normal">Обычный</string>
     <string name="scene_phone">Телефонный звонок</string>
     <string name="scene_navigation">Навигация</string>

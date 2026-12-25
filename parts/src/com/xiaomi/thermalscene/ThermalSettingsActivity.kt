@@ -29,6 +29,11 @@ class ThermalSettingsActivity : PreferenceActivity(), SharedPreferences.OnShared
                 isSelectable = false
             }
             addPreference(status)
+            addPreference(Preference(this@ThermalSettingsActivity).apply {
+                setTitle(R.string.thermal_scenarios_title)
+                setSummary(R.string.thermal_scenarios_summary)
+                isSelectable = false
+            })
         }
         updateStatus()
     }

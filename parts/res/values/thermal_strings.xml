@@ -3,8 +3,10 @@
 <resources>
     <string name="thermal_settings_title">Thermal scenes</string>
     <string name="thermal_automatic">Automatic thermal management</string>
-    <string name="thermal_automatic_summary">The system selects a thermal scene based on current activity.</string>
+    <string name="thermal_automatic_summary">The system switches thermal scenes automatically as your activity changes.</string>
     <string name="thermal_current_scene">Current scene</string>
+    <string name="thermal_scenarios_title">Automatic scenarios</string>
+    <string name="thermal_scenarios_summary">Calls, navigation, video, video calls, camera, games and charging.</string>
     <string name="scene_normal">Normal</string>
     <string name="scene_phone">Phone call</string>
     <string name="scene_navigation">Navigation</string>
