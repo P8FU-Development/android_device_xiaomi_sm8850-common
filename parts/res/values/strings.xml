@@ -10,7 +10,11 @@
     <!-- Touch settings -->
     <string name="touch_title">Touch Sampling Rate</string>
     <string name="touch_high_sampling_rate_title">High Touch Sampling Rate</string>
-    <string name="touch_high_sampling_rate_footer">Increase touchscreen polling rate</string>
+    <string name="touch_high_sampling_rate_summary">Faster response to touch input</string>
+    <string name="touch_sampling_info_title">What changes</string>
+    <string name="touch_sampling_info_summary">The touchscreen reports touch input more often. Display refresh rate is unchanged.</string>
+    <string name="touch_sampling_battery_title">Battery use</string>
+    <string name="touch_sampling_battery_summary">Higher touch polling may slightly increase power use.</string>
 
     <!-- eSIM slot selection -->
     <string name="esim_settings_title">eSIM</string>
@@ -24,6 +28,7 @@
 
     <!-- Charging thermal cutoff -->
     <string name="charging_temp_cutoff_title">Charging cutoff temperature</string>
+    <string name="charging_temp_cutoff_control_title">Battery temperature limit</string>
     <string name="charging_temp_cutoff_summary">Target battery temperature during fast charging</string>
     <string name="charging_temp_cutoff_default">Default (Stock ~38 °C)</string>
     <string name="charging_temp_cutoff_38">38 °C</string>
@@ -31,7 +36,10 @@
     <string name="charging_temp_cutoff_42">42 °C</string>
     <string name="charging_temp_cutoff_44">44 °C</string>
     <string name="charging_temp_cutoff_45">45 °C</string>
-    <string name="charging_temp_cutoff_footer">Regulates charging current near the selected battery temperature. Higher temperatures can increase heat and battery wear. Default uses the stock thermal strategy.</string>
+    <string name="charging_temp_cutoff_how_it_works_title">How it works</string>
+    <string name="charging_temp_cutoff_how_it_works_summary">When the battery approaches the selected temperature, the system reduces charging current.</string>
+    <string name="charging_temp_cutoff_battery_note_title">Battery care</string>
+    <string name="charging_temp_cutoff_battery_note_summary">Higher limits can increase battery heat and wear. Default keeps the stock thermal strategy.</string>
 
     <!-- MiSound and equalizer -->
     <string name="misound_title">MiSound</string>

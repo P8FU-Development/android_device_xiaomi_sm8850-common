@@ -8,9 +8,13 @@
     <string name="app_name">Xiaomi Parts</string>
 
     <!-- Touch settings -->
-    <string name="touch_title">Частота опроса сенсора</string>
+    <string name="touch_title">Частота опроса сенсорного экрана</string>
     <string name="touch_high_sampling_rate_title">Высокая частота опроса сенсора</string>
-    <string name="touch_high_sampling_rate_footer">Повышает частоту опроса сенсорного экрана</string>
+    <string name="touch_high_sampling_rate_summary">Более быстрый отклик на касания</string>
+    <string name="touch_sampling_info_title">Что изменится</string>
+    <string name="touch_sampling_info_summary">Сенсор будет чаще передавать касания. Частота обновления экрана не меняется.</string>
+    <string name="touch_sampling_battery_title">Расход батареи</string>
+    <string name="touch_sampling_battery_summary">В высоком режиме расход энергии может немного увеличиться.</string>
 
     <!-- eSIM slot selection -->
     <string name="esim_settings_title">eSIM</string>
@@ -22,14 +26,18 @@
     <string name="esim_in_use_message">Отключите профиль eSIM в настройках SIM перед переходом на физическую SIM-карту</string>
     <string name="esim_switch_failed">Не удалось переключить второй слот SIM</string>
     <string name="charging_temp_cutoff_title">Температура зарядки</string>
+    <string name="charging_temp_cutoff_control_title">Порог температуры батареи</string>
     <string name="charging_temp_cutoff_summary">Целевая температура батареи при быстрой зарядке</string>
-    <string name="charging_temp_cutoff_default">По умолчанию</string>
+    <string name="charging_temp_cutoff_default">По умолчанию (~38 °C)</string>
     <string name="charging_temp_cutoff_38">38 °C</string>
     <string name="charging_temp_cutoff_40">40 °C</string>
     <string name="charging_temp_cutoff_42">42 °C</string>
     <string name="charging_temp_cutoff_44">44 °C</string>
     <string name="charging_temp_cutoff_45">45 °C</string>
-    <string name="charging_temp_cutoff_footer">Ток регулируется вблизи выбранной температуры батареи. Более высокая температура может усилить нагрев и износ батареи.</string>
+    <string name="charging_temp_cutoff_how_it_works_title">Как это работает</string>
+    <string name="charging_temp_cutoff_how_it_works_summary">При приближении батареи к выбранной температуре система снижает зарядный ток.</string>
+    <string name="charging_temp_cutoff_battery_note_title">Берегите батарею</string>
+    <string name="charging_temp_cutoff_battery_note_summary">Более высокий порог может усилить нагрев и износ батареи. По умолчанию действует штатная термостратегия.</string>
 
     <!-- MiSound and equalizer -->
     <string name="misound_title">MiSound</string>

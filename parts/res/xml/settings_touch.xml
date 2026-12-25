@@ -11,10 +11,19 @@
         android:key="touch_high_sampling_rate"
         android:persistent="false"
         android:title="@string/touch_high_sampling_rate_title"
+        android:summary="@string/touch_high_sampling_rate_summary"
         android:enabled="false" />
 
-    <com.android.settingslib.widget.FooterPreference
-        android:title="@string/touch_high_sampling_rate_footer"
+    <Preference
+        android:key="touch_sampling_info"
+        android:title="@string/touch_sampling_info_title"
+        android:summary="@string/touch_sampling_info_summary"
+        android:selectable="false" />
+
+    <Preference
+        android:key="touch_sampling_battery"
+        android:title="@string/touch_sampling_battery_title"
+        android:summary="@string/touch_sampling_battery_summary"
         android:selectable="false" />
 
 </PreferenceScreen>
