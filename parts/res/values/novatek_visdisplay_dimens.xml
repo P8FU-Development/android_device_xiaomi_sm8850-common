@@ -2,4 +2,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <dimen name="visdisplay_content_padding">16dp</dimen>
+    <dimen name="visdisplay_card_margin_horizontal">12dp</dimen>
+    <dimen name="visdisplay_card_margin_vertical">4dp</dimen>
+    <dimen name="visdisplay_category_margin_vertical">12dp</dimen>
+    <dimen name="visdisplay_card_corner_radius">24dp</dimen>
 </resources>
