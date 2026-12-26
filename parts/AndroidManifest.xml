@@ -48,7 +48,9 @@
             </intent-filter>
         </receiver>
 
-        <service android:name=".touch.TouchReportRateService">
+        <service
+            android:name=".touch.TouchReportRateService"
+            android:singleUser="true">
         </service>
 
         <receiver android:name=".battery.BypassChargingReceiver" android:exported="false">
