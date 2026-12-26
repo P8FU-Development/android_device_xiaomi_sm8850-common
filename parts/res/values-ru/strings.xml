@@ -38,6 +38,7 @@
     <string name="charging_temp_cutoff_how_it_works_summary">При приближении батареи к выбранной температуре система снижает зарядный ток.</string>
     <string name="charging_temp_cutoff_battery_note_title">Берегите батарею</string>
     <string name="charging_temp_cutoff_battery_note_summary">Более высокий порог может усилить нагрев и износ батареи. По умолчанию действует штатная термостратегия.</string>
+    <string name="charging_temp_cutoff_info">При приближении батареи к выбранной температуре система снижает зарядный ток. Более высокий порог может усилить нагрев и износ батареи. В режиме «По умолчанию» действует штатная термостратегия.</string>
 
     <!-- MiSound and equalizer -->
     <string name="misound_title">MiSound</string>

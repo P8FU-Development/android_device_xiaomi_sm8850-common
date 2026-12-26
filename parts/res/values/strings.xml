@@ -40,6 +40,7 @@
     <string name="charging_temp_cutoff_how_it_works_summary">When the battery approaches the selected temperature, the system reduces charging current.</string>
     <string name="charging_temp_cutoff_battery_note_title">Battery care</string>
     <string name="charging_temp_cutoff_battery_note_summary">Higher limits can increase battery heat and wear. Default keeps the stock thermal strategy.</string>
+    <string name="charging_temp_cutoff_info">As the battery approaches the selected temperature, the system reduces charging current. A higher limit can increase battery heat and wear. Default keeps the stock thermal strategy.</string>
 
     <!-- MiSound and equalizer -->
     <string name="misound_title">MiSound</string>

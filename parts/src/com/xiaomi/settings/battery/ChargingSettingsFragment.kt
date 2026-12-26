@@ -20,6 +20,7 @@ class ChargingSettingsFragment :
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.settings_charging, rootKey)
+        cutoffPref.setWidgetLayoutResource(R.layout.preference_widget_chevron)
 
         val current = ChargingThermalUtils.getCutoff(requireContext())
         cutoffPref.value = current.toString()

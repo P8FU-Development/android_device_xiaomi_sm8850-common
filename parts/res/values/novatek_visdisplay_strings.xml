@@ -20,6 +20,7 @@
 
     <string name="visdisplay_category_apps">Per-app auto-switch</string>
     <string name="visdisplay_auto_switch_title">Auto-switch by app</string>
+    <string name="visdisplay_auto_switch_toggle_title">Enable automatic switching</string>
     <string name="visdisplay_auto_switch_summary">Apply configured D2 presets automatically when switching apps</string>
     <string name="visdisplay_apps_summary_none">No apps configured</string>
     <string name="visdisplay_apps_summary_count">%1$d apps configured</string>

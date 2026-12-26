@@ -11,21 +11,14 @@
         android:key="charging_temp_cutoff"
         android:persistent="false"
         android:title="@string/charging_temp_cutoff_control_title"
+        android:dialogTitle="@string/charging_temp_cutoff_control_title"
         android:summary="%s"
         android:entries="@array/charging_temp_cutoff_entries"
         android:entryValues="@array/charging_temp_cutoff_values"
         android:defaultValue="0" />
 
-    <Preference
-        android:key="charging_temp_cutoff_how_it_works"
-        android:title="@string/charging_temp_cutoff_how_it_works_title"
-        android:summary="@string/charging_temp_cutoff_how_it_works_summary"
-        android:selectable="false" />
-
-    <Preference
-        android:key="charging_temp_cutoff_battery_note"
-        android:title="@string/charging_temp_cutoff_battery_note_title"
-        android:summary="@string/charging_temp_cutoff_battery_note_summary"
+    <com.android.settingslib.widget.FooterPreference
+        android:title="@string/charging_temp_cutoff_info"
         android:selectable="false" />
 
 </PreferenceScreen>

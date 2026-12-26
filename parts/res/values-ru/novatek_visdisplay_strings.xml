@@ -16,6 +16,7 @@
     <string name="visdisplay_lut_mode_title">Цветовая таблица 3D LUT</string>
     <string name="visdisplay_category_apps">Автопереключение по приложениям</string>
     <string name="visdisplay_auto_switch_title">Автопереключение по приложениям</string>
+    <string name="visdisplay_auto_switch_toggle_title">Включить автопереключение</string>
     <string name="visdisplay_auto_switch_summary">Автоматически применять выбранные профили D2 при смене приложения</string>
     <string name="visdisplay_apps_summary_none">Нет настроенных приложений</string>
     <string name="visdisplay_apps_summary_count">Настроено приложений: %1$d</string>

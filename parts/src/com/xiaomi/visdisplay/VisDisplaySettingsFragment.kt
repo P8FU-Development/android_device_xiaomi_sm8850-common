@@ -44,6 +44,16 @@ class VisDisplaySettingsFragment : VisDisplayPreferenceFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.settings_visdisplay, rootKey)
+        listOf(
+            "visdisplay_quick_preset",
+            "visdisplay_gex_mode",
+            "visdisplay_lut_mode",
+            "visdisplay_apps",
+            "visdisplay_default_game",
+            "visdisplay_default_video",
+        ).forEach { key ->
+            findPreference<Preference>(key)?.setWidgetLayoutResource(R.layout.preference_widget_chevron)
+        }
         store = VisDisplayStore(requireContext())
 
         statusPref = findPreference("visdisplay_status")!!

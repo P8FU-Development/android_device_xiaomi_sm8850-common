@@ -95,6 +95,10 @@ class MiSoundSettingsFragment :
         Log.d(TAG, "onCreatePreferences")
         setPreferencesFromResource(R.xml.settings_misound, rootKey)
 
+        listOf(ENGINE_SETTING_KEY, MODE_SETTING_KEY).forEach { key ->
+            findPreference<Preference>(key)?.setWidgetLayoutResource(R.layout.preference_widget_chevron)
+        }
+
         // Master & Bose 2.1
         bindSwitch(SETTING_KEY, DEFAULT_ENABLED)
         if (Build.DEVICE != "myron") {

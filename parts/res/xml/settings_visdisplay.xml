@@ -47,7 +47,7 @@
 
         <SwitchPreferenceCompat
             android:key="visdisplay_auto_switch"
-            android:title="@string/visdisplay_auto_switch_title"
+            android:title="@string/visdisplay_auto_switch_toggle_title"
             android:summary="@string/visdisplay_auto_switch_summary"
             android:persistent="false" />
 

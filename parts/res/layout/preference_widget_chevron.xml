@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="48dp"
+    android:layout_height="match_parent"
+    android:contentDescription="@null"
+    android:gravity="center"
+    android:padding="12dp"
+    android:src="@drawable/ic_chevron_right"
+    android:tint="?android:attr/textColorSecondary" />
