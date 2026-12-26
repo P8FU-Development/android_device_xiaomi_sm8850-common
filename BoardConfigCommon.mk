@@ -107,6 +107,7 @@ TARGET_KERNEL_PLATFORM_TARGET := $(PRODUCT_DEVICE)_perf
 TARGET_KERNEL_SOURCE := vendor/xiaomi/sm8850
 TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
 TARGET_KERNEL_VERSION := 6.12
+BOARD_SYSTEM_KERNEL_MODULES_LOAD_EXCLUDE := ptp_kvm.ko
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/configs/modules/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/configs/modules/modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/configs/modules/modules.load.vendor_boot))
