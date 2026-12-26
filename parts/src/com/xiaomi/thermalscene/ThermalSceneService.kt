@@ -172,6 +172,12 @@ class ThermalSceneService : Service() {
     }
 
     private fun pickScene(): Scene {
+        if (!getSharedPreferences("scene_status", MODE_PRIVATE).getBoolean("automatic", true)) {
+            return getSharedPreferences("scene_status", MODE_PRIVATE)
+                .getString("manual_scene", Scene.NORMAL.name)
+                ?.let { name -> Scene.values().firstOrNull { it.name == name } }
+                ?: Scene.NORMAL
+        }
         when (audioMode) {
             AudioManager.MODE_IN_CALL,
             AudioManager.MODE_CALL_SCREENING,
