@@ -79,7 +79,9 @@ bluetooth.profile.mcp.server.enabled=true
 bluetooth.profile.vcp.controller.enabled=true
 persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac-lhdc-mihc
 persist.bluetooth.a2dp_offload.disabled=false
-persist.bluetooth.leaudio_offload.disabled=false
+# Keep LE Audio on the software datapath. The current QTI PAL LE suspend path
+# crashes audiohalservice.qti while applying PAL_PARAM_ID_BT_A2DP_SUSPENDED.
+persist.bluetooth.leaudio_offload.disabled=true
 persist.sys.fflag.override.settings_bluetooth_hearing_aid=true
 persist.vendor.bt.aac_frm_ctl.enabled=true
 persist.vendor.bt.aac_vbr_frm_ctl.enabled=true
