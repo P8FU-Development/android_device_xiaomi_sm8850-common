@@ -218,7 +218,6 @@ vendor.keymint.retry_timer=5
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
 media.c2.hal.selection=aidl
-media.stagefright.audio.deep=false
 vendor.media.omx=0
 
 # MTE
