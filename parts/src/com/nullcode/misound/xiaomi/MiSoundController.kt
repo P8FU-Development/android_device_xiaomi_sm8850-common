@@ -930,7 +930,6 @@ internal class MiSoundController private constructor(
     }
 
     private fun disableMiSoundHandle(miSound: MiSoundAudioEffect) {
-        miSound.setIntParam(MISOUND_PARAM_3DSURROUND, 0)
         miSound.superEffectProfile = MODE_OFF
         miSound.setBooleanParam(MISOUND_PARAM_EFFECT_ENABLE, false)
         miSound.setEffectEnabled(false)
