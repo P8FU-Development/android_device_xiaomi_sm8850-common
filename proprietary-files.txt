@@ -1737,6 +1737,10 @@ vendor/lib64/libtime_genoff.so
 
 # TouchFeature
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
+odm/etc/touch/dynamicrate.json
+odm/etc/touch/gameturbotool-control.json
+odm/etc/touch/gameturbotool-fastinput.json
+odm/etc/touch/gameturbotool.json
 odm/etc/init.panel_info.sh
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
