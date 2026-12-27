@@ -56,7 +56,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
         TouchReportRateService.startService(context)
         // Charging thermal cutoff
         ChargingThermalUtils.restore(context)
-        BypassChargingUtils.disableIfActive("boot")
+        BypassChargingUtils.disableIfActive(context, "boot")
     }
 
     companion object {
