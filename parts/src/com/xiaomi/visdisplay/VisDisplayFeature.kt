@@ -15,6 +15,7 @@ object VisDisplayFeature {
     fun isSupported(): Boolean =
         UserHandle.myUserId() == 0
 
+
     fun configure(context: Context) {
         val state = if (isSupported()) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED
