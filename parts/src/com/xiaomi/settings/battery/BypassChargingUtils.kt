@@ -79,6 +79,10 @@ object BypassChargingUtils {
         return (level * 100) / scale
     }
 
+    fun restoreBatteryMonitor(context: Context) {
+        if (isBypassEnabled(context)) startBatteryMonitor(context)
+    }
+
     fun setBypassEnabled(context: Context, enabled: Boolean): Boolean {
         if (!writeVote(enabled)) return false
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
@@ -100,10 +104,11 @@ object BypassChargingUtils {
     }
 
     fun reset(context: Context) {
-        stopBatteryMonitor()
-        prefs(context).edit().putBoolean(KEY_ENABLED, false).apply()
-        if (isSupported()) {
-            writeVote(false)
+        if (writeVote(false)) {
+            prefs(context).edit().putBoolean(KEY_ENABLED, false).apply()
+            stopBatteryMonitor()
+        } else {
+            Log.e(TAG, "Bypass charging could not be disabled; keeping its state for retry")
         }
     }
 

@@ -24,6 +24,7 @@ import android.os.RemoteException
 import android.os.UserHandle
 import android.provider.MediaStore
 import android.util.Log
+import com.xiaomi.settings.battery.BypassChargingUtils
 import java.io.File
 import java.io.IOException
 
@@ -96,6 +97,7 @@ class ThermalSceneService : Service() {
         super.onCreate()
         audio = getSystemService(AudioManager::class.java)
         power = getSystemService(PowerManager::class.java)
+        BypassChargingUtils.restoreBatteryMonitor(this)
         handler.post { register() }
     }
 

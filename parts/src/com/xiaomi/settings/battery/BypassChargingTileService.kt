@@ -65,6 +65,10 @@ class BypassChargingTileService : TileService() {
         }
 
         val batteryLevel = BypassChargingUtils.getBatteryLevel(this)
+        if (batteryLevel < 0) {
+            renderTile(Tile.STATE_UNAVAILABLE, R.string.bypass_charging_unavailable)
+            return
+        }
         if (batteryLevel in 0 until BypassChargingUtils.MIN_BATTERY_LEVEL) {
             renderTile(Tile.STATE_UNAVAILABLE, R.string.bypass_charging_low_battery)
             return
@@ -84,6 +88,10 @@ class BypassChargingTileService : TileService() {
         if (BypassChargingUtils.isBypassEnabled(this)) {
             if (batteryLevel in 0 until BypassChargingUtils.MIN_BATTERY_LEVEL) {
                 BypassChargingUtils.disableIfActive(this, "battery level $batteryLevel% < ${BypassChargingUtils.MIN_BATTERY_LEVEL}%")
+                if (BypassChargingUtils.isBypassEnabled(this)) {
+                    renderTile(Tile.STATE_ACTIVE, R.string.bypass_charging_on)
+                    return
+                }
                 renderTile(Tile.STATE_UNAVAILABLE, R.string.bypass_charging_low_battery)
                 return
             }
@@ -96,6 +104,10 @@ class BypassChargingTileService : TileService() {
             return
         }
 
+        if (batteryLevel < 0) {
+            renderTile(Tile.STATE_UNAVAILABLE, R.string.bypass_charging_unavailable)
+            return
+        }
         if (batteryLevel in 0 until BypassChargingUtils.MIN_BATTERY_LEVEL) {
             renderTile(Tile.STATE_UNAVAILABLE, R.string.bypass_charging_low_battery)
             return
