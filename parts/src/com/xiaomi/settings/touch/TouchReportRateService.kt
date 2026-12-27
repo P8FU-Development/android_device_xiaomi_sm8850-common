@@ -61,7 +61,9 @@ class TouchReportRateService : Service() {
             object : ContentObserver(handler) {
                 override fun onChange(selfChange: Boolean) {
                     if (DEBUG) Log.d(TAG, "SettingObserver: onChange")
-                    applyReportRate(this@TouchReportRateService)
+                    retryCount = 0
+                    handler.removeCallbacks(applyRunnable)
+                    handler.post(applyRunnable)
                 }
             }
         contentResolver.registerContentObserver(
