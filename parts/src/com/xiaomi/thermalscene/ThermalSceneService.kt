@@ -73,6 +73,14 @@ class ThermalSceneService : Service() {
         }
     }
 
+    private val userUnlockedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            sceneCache.clear()
+            cameraPackages = null
+            scheduleApply(0L)
+        }
+    }
+
     private val modeListener = AudioManager.OnModeChangedListener { mode ->
         handler.post {
             audioMode = mode
@@ -128,6 +136,13 @@ class ThermalSceneService : Service() {
             addDataScheme("package")
         }
         registerReceiver(packageReceiver, packageFilter, null, handler, RECEIVER_NOT_EXPORTED)
+        registerReceiver(
+            userUnlockedReceiver,
+            IntentFilter(Intent.ACTION_USER_UNLOCKED),
+            null,
+            handler,
+            RECEIVER_NOT_EXPORTED,
+        )
 
         audio.addOnModeChangedListener({ it.run() }, modeListener)
         try {
@@ -146,6 +161,7 @@ class ThermalSceneService : Service() {
         handler.removeCallbacks(applyRunnable)
         unregisterReceiver(stateReceiver)
         unregisterReceiver(packageReceiver)
+        unregisterReceiver(userUnlockedReceiver)
         audio.removeOnModeChangedListener(modeListener)
         try {
             ActivityTaskManager.getService().unregisterTaskStackListener(taskListener)
@@ -166,18 +182,10 @@ class ThermalSceneService : Service() {
             Log.i(TAG, "Scene ${lastScene ?: "?"} -> $scene (top=$topPackage screenOn=$screenOn " +
                 "charging=$charging mode=$audioMode)")
             lastScene = scene
-            getSharedPreferences("scene_status", MODE_PRIVATE).edit()
-                .putString("scene", scene.name).apply()
         }
     }
 
     private fun pickScene(): Scene {
-        if (!getSharedPreferences("scene_status", MODE_PRIVATE).getBoolean("automatic", true)) {
-            return getSharedPreferences("scene_status", MODE_PRIVATE)
-                .getString("manual_scene", Scene.NORMAL.name)
-                ?.let { name -> Scene.values().firstOrNull { it.name == name } }
-                ?: Scene.NORMAL
-        }
         when (audioMode) {
             AudioManager.MODE_IN_CALL,
             AudioManager.MODE_CALL_SCREENING,
@@ -185,7 +193,7 @@ class ThermalSceneService : Service() {
             AudioManager.MODE_IN_COMMUNICATION,
             AudioManager.MODE_COMMUNICATION_REDIRECT -> return Scene.VIDEOCHAT
         }
-        if (!screenOn) return if (charging) Scene.CHARGE else Scene.NORMAL
+        if (!screenOn) return if (charging && !isBypassChargingActive()) Scene.CHARGE else Scene.NORMAL
         val pkg = topPackage ?: return Scene.NORMAL
         return sceneCache.getOrPut(pkg) { sceneForPackage(pkg) }
     }
@@ -230,13 +238,35 @@ class ThermalSceneService : Service() {
         } catch (e: IOException) {
             Log.e(TAG, "Failed to write $SCONFIG=$value", e)
             false
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied writing $SCONFIG=$value", e)
+            false
         }
+    }
+
+    private fun isBypassChargingActive(): Boolean = try {
+        val node = if (BYPASS_PRIMARY.exists()) BYPASS_PRIMARY else BYPASS_FALLBACK
+        if (!node.exists() || !node.canRead()) {
+            false
+        } else {
+            val results = EFFECTIVE_CLIENT_REGEX.findAll(node.readText())
+                .mapNotNull { it.groupValues[1].toIntOrNull() }
+                .toList()
+            results.isNotEmpty() && results.all { it == 0 }
+        }
+    } catch (e: IOException) {
+        false
+    } catch (e: SecurityException) {
+        false
     }
 
     companion object {
         private const val TAG = "ThermalScene"
         private const val APP_DEBOUNCE_MS = 1000L
+        private val EFFECTIVE_CLIENT_REGEX = Regex("""eff_client:\S+\s+(-?\d+)""")
         private val SCONFIG = File("/sys/devices/virtual/thermal/thermal_message/sconfig")
+        private val BYPASS_PRIMARY = File("/sys/class/xm_power/charger/charge_interface/charge_enable")
+        private val BYPASS_FALLBACK = File("/sys/devices/platform/soc/soc:mca_charge_interface/charge_enable")
 
         fun start(context: Context) {
             context.startServiceAsUser(Intent(context, ThermalSceneService::class.java),
