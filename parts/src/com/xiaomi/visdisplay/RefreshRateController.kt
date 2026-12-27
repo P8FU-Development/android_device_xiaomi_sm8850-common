@@ -9,6 +9,7 @@ import android.app.ActivityManager
 import android.content.ContentResolver
 import android.content.Context
 import android.hardware.display.DisplayManager
+import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import android.view.Display
