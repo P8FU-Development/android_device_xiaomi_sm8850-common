@@ -182,10 +182,17 @@ class ThermalSceneService : Service() {
             Log.i(TAG, "Scene ${lastScene ?: "?"} -> $scene (top=$topPackage screenOn=$screenOn " +
                 "charging=$charging mode=$audioMode)")
             lastScene = scene
+            getSharedPreferences("scene_status", MODE_PRIVATE).edit()
+                .putString("scene", scene.name).apply()
         }
     }
 
     private fun pickScene(): Scene {
+        val state = getSharedPreferences("scene_status", MODE_PRIVATE)
+        if (!state.getBoolean("automatic", true)) {
+            return Scene.values().firstOrNull { it.name == state.getString("manual_scene", null) }
+                ?: Scene.NORMAL
+        }
         when (audioMode) {
             AudioManager.MODE_IN_CALL,
             AudioManager.MODE_CALL_SCREENING,
@@ -195,6 +202,8 @@ class ThermalSceneService : Service() {
         }
         if (!screenOn) return if (charging && !isBypassChargingActive()) Scene.CHARGE else Scene.NORMAL
         val pkg = topPackage ?: return Scene.NORMAL
+        val configured = state.getString("app_scene:$pkg", null)
+        Scene.values().firstOrNull { it.name == configured }?.let { return it }
         return sceneCache.getOrPut(pkg) { sceneForPackage(pkg) }
     }
 
