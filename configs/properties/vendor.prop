@@ -159,6 +159,9 @@ vendor.wv.oemcrypto.debug.enable_external_display_check=false
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 vendor.wv.oemcrypto.debug.enable_prov40=true
 
+# AVF / MiFace
+vendor.xiaomi.oemvm.version=20250715
+
 # Fingerprint
 persist.vendor.fingerprint.type=udfps
 

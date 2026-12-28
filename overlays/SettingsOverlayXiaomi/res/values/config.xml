@@ -72,4 +72,8 @@
 
     <!-- Face HAL owns the camera during enrollment. -->
     <bool name="config_face_enroll_hal_owns_camera">true</bool>
+
+    <!-- Match a supported low-cost front-camera preview stream (640x480). -->
+    <integer name="face_preview_width">640</integer>
+    <integer name="face_preview_height">480</integer>
 </resources>

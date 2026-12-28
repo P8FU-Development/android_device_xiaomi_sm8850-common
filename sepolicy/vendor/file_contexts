@@ -197,6 +197,7 @@
 # Xiaomi VM images
 /(odm|vendor/odm)/firmware_oemvm(/.*)? u:object_r:vendor_vm_file:s0
 /(odm|vendor/odm)/firmware_qtvm(/.*)?  u:object_r:vendor_vm_file:s0
+/mnt/vendor/vm-persist(/.*)?           u:object_r:mnt_vendor_vm_file:s0
 
 # MiFace
 /(odm|vendor/odm)/bin/hw/mifaced u:object_r:hal_miface_default_exec:s0
