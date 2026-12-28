@@ -56,6 +56,128 @@ on init
     # Initial uhid
     chmod 0666 /dev/uhid
 
+    # Mirror the stock MIUI CameraOpt cgroups used for camera load limiting.
+    # The parent groups are created by system/core/rootdir/init.rc.
+    mkdir /dev/cpuset/camera-daemon/limit-level0
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level0/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level0/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level1
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level1/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level1/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level2
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level2/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level2/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level3
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level3/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level3/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level4
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level4/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level4/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level5
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level5/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level5/mems
+    mkdir /dev/cpuset/camera-daemon/limit-level6
+    copy /dev/cpuset/cpus /dev/cpuset/camera-daemon/limit-level6/cpus
+    copy /dev/cpuset/mems /dev/cpuset/camera-daemon/limit-level6/mems
+
+    chown system system /dev/cpuset/camera-daemon/limit-level0
+    chown system system /dev/cpuset/camera-daemon/limit-level0/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level0/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level0/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level1
+    chown system system /dev/cpuset/camera-daemon/limit-level1/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level1/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level1/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level2
+    chown system system /dev/cpuset/camera-daemon/limit-level2/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level2/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level2/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level3
+    chown system system /dev/cpuset/camera-daemon/limit-level3/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level3/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level3/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level4
+    chown system system /dev/cpuset/camera-daemon/limit-level4/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level4/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level4/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level5
+    chown system system /dev/cpuset/camera-daemon/limit-level5/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level5/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level5/cgroup.procs
+    chown system system /dev/cpuset/camera-daemon/limit-level6
+    chown system system /dev/cpuset/camera-daemon/limit-level6/tasks
+    chown system system /dev/cpuset/camera-daemon/limit-level6/cpus
+    chown system system /dev/cpuset/camera-daemon/limit-level6/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level0/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level0/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level1/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level1/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level2/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level2/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level3/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level3/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level4/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level4/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level5/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level5/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level6/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level6/cpus
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level0/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level1/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level2/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level3/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level4/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level5/cgroup.procs
+    chmod 0664 /dev/cpuset/camera-daemon/limit-level6/cgroup.procs
+
+    mkdir /dev/cpuctl/camera-daemon/limit-level0
+    chown system system /dev/cpuctl/camera-daemon/limit-level0
+    chown system system /dev/cpuctl/camera-daemon/limit-level0/tasks
+    chown system system /dev/cpuctl/camera-daemon/limit-level0/cgroup.procs
+    chown system system /dev/cpuctl/camera-daemon/limit-level0/cpu.shares
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level0/tasks
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level0/cgroup.procs
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level0/cpu.shares
+    mkdir /dev/cpuctl/camera-daemon/limit-level1
+    chown system system /dev/cpuctl/camera-daemon/limit-level1
+    chown system system /dev/cpuctl/camera-daemon/limit-level1/tasks
+    chown system system /dev/cpuctl/camera-daemon/limit-level1/cgroup.procs
+    chown system system /dev/cpuctl/camera-daemon/limit-level1/cpu.shares
+    chmod 0666 /dev/cpuctl/camera-daemon/limit-level1/tasks
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level1/cgroup.procs
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level1/cpu.shares
+    mkdir /dev/cpuctl/camera-daemon/limit-level2
+    chown system system /dev/cpuctl/camera-daemon/limit-level2
+    chown system system /dev/cpuctl/camera-daemon/limit-level2/tasks
+    chown system system /dev/cpuctl/camera-daemon/limit-level2/cgroup.procs
+    chown system system /dev/cpuctl/camera-daemon/limit-level2/cpu.shares
+    chmod 0666 /dev/cpuctl/camera-daemon/limit-level2/tasks
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level2/cgroup.procs
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level2/cpu.shares
+    mkdir /dev/cpuctl/camera-daemon/limit-level3
+    chown system system /dev/cpuctl/camera-daemon/limit-level3
+    chown system system /dev/cpuctl/camera-daemon/limit-level3/tasks
+    chown system system /dev/cpuctl/camera-daemon/limit-level3/cgroup.procs
+    chown system system /dev/cpuctl/camera-daemon/limit-level3/cpu.shares
+    chmod 0666 /dev/cpuctl/camera-daemon/limit-level3/tasks
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level3/cgroup.procs
+    chmod 0660 /dev/cpuctl/camera-daemon/limit-level3/cpu.shares
+
+
+    chown cameraserver cameraserver /dev/cpuctl/camera-daemon/cpu.shares
+    chown cameraserver cameraserver /dev/cpuctl/camera-daemon/tasks
+    chmod 0666 /dev/cpuctl/camera-daemon/cpu.shares
+    chmod 0666 /dev/cpuctl/camera-daemon/tasks
+
+    mkdir /dev/memcg/camera/ 0755 system system
+    write /dev/memcg/camera/memory.swappiness 100
+    write /dev/memcg/camera/memory.use_hierarchy 1
+    mkdir /dev/memcg/camera/app 0755 system system
+    mkdir /dev/memcg/camera/server 0755 system system
+    mkdir /dev/memcg/camera/provider 0755 system system
+    mkdir /dev/memcg/camera/limit 0755 system system
+    chmod 0666 /dev/memcg/camera/limit/cgroup.procs
+
 on early-fs
     start vold
 
@@ -467,15 +589,6 @@ on early-boot
 
 on boot
     write /dev/cpuset/audio-app/cpus 0-7
-    # Add a cpuset for the camera daemon
-    # We want all cores for camera
-    mkdir /dev/cpuset/camera-daemon
-    write /dev/cpuset/camera-daemon/cpus 0-7
-    write /dev/cpuset/camera-daemon/mems 0
-    chown cameraserver cameraserver /dev/cpuset/camera-daemon
-    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
-    chmod 0660 /dev/cpuset/camera-daemon/tasks
-
     mkdir /dev/cpuset/surfaceflinger
     write /dev/cpuset/surfaceflinger/cpus 2-5
     write /dev/cpuset/surfaceflinger/mems 0
@@ -586,6 +699,24 @@ on boot
     chmod 0664 /dev/cpuctl/bmark/cgroup.procs
     chmod 0664 /dev/cpuctl/bmark/cpu.shares
     write /dev/cpuctl/bmark/cpu.shares 4096
+
+on late-init
+    write /dev/cpuset/camera-daemon/limit-level0/cpus 0-1
+    write /dev/cpuset/camera-daemon/limit-level1/cpus 0-2
+    write /dev/cpuset/camera-daemon/limit-level2/cpus 0-3
+    write /dev/cpuset/camera-daemon/limit-level3/cpus 0-4
+    write /dev/cpuset/camera-daemon/limit-level4/cpus 4-7
+    write /dev/cpuset/camera-daemon/limit-level5/cpus 0-5
+    write /dev/cpuset/camera-daemon/limit-level6/cpus 0-7
+    write /dev/cpuctl/camera-daemon/cpu.shares 4096
+    write /dev/cpuctl/camera-daemon/limit-level0/cpu.shares 8192
+    write /dev/cpuctl/camera-daemon/limit-level1/cpu.shares 16384
+    write /dev/cpuctl/camera-daemon/limit-level2/cpu.shares 8192
+    write /dev/cpuctl/camera-daemon/limit-level3/cpu.shares 32768
+    write /dev/memcg/camera/provider/memory.soft_limit_in_bytes 36818038505472
+    write /dev/memcg/camera/limit/memory.limit_in_bytes 300m
+    write /dev/memcg/camera/limit/memory.oom_control 1
+    write /dev/cpuctl/camera-daemon/limit-level3/cpu.uclamp.min 50
 
 on init && property:ro.boot.hardware.sku=shuntian
    setprop dalvik.vm.heapgrowthlimit 384m
