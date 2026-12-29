@@ -7,10 +7,6 @@ init_daemon_domain(hal_miface_default)
 type hal_miface_service, hal_service_type, service_manager_type;
 add_service(hal_miface_default, hal_miface_service)
 
-# MiFace uses MIEV to keep the trusted VM awake during enrollment.
-allow hal_miface_default vendor_miev_device:chr_file rw_file_perms;
-
-# Face camera via the vendor camera NDK
 binder_call(hal_miface_default, cameraserver)
 allow hal_miface_default cameraserver:fd use;
 allow hal_miface_default fwk_camera_service:service_manager find;
@@ -20,17 +16,12 @@ allow cameraserver hal_miface_default:file r_file_perms;
 hal_client_domain(hal_miface_default, hal_graphics_allocator)
 get_prop(hal_miface_default, camera_config_prop)
 
-# MiTEE
 allow hal_miface_default mitee_client_device:chr_file rw_file_perms;
 allow hal_miface_default tee_device:chr_file rw_file_perms;
 allow hal_miface_default vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
 allow hal_miface_default vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;
 allow hal_miface_default vendor_membuf_dev:chr_file r_file_perms;
 allow hal_miface_default self:qipcrtr_socket create_socket_perms_no_ioctl;
-
-# Connect to HLOS Mink for the trusted VM wake lock used by secure camera.
-unix_socket_connect(hal_miface_default, vendor_hlos_minkd_opener, vendor_hlosminkdaemon)
-allow vendor_hlosminkdaemon hal_miface_default:fd use;
 
 allow hal_miface_default face_vendor_data_file:dir create_dir_perms;
 allow hal_miface_default face_vendor_data_file:file create_file_perms;
