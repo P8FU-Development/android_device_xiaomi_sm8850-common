@@ -53,6 +53,28 @@ def blob_fixup_myron_pal_a2h(
     blob.write_bytes(content[:offset] + nop + content[offset + len(nop):])
 
 
+def blob_fixup_myron_codec2_metadata_offset(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    blob = Path(file_path)
+    content = blob.read_bytes()
+    # Only patch the Codec2 blob from myron OS4.0.8.0.XPMCNXM.
+    if hashlib.sha256(content).hexdigest() != (
+        'a4a661283f9e623082e22f2c19527c71a9a2af03f9a644444070ea089947d4bd'
+    ):
+        return
+
+    # Accept a zero metadata offset in the VendorCaps setter. Zero disables
+    # the offset in msm_vidc. Keep the actual V4L2 setter and its errors intact.
+    offset = 0xC5B58
+    nop = bytes.fromhex('1f 20 03 d5')
+    blob.write_bytes(content[:offset] + nop + content[offset + len(nop):])
+
+
 def blob_fixup_miface_weak_nonsecure(
     ctx: BlobFixupCtx,
     file: File,
@@ -109,6 +131,8 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libar-pal.so': blob_fixup()
         .call(blob_fixup_myron_pal_a2h),
+    'vendor/lib64/libqcodec2_v4l2codec.so': blob_fixup()
+        .call(blob_fixup_myron_codec2_metadata_offset),
     'vendor/etc/init/qcrilNrd.rc': blob_fixup()
         .regex_replace(
             r'(?ms)^# MIUI ADD: Telephony_CallEnhance\n.*?^# END Telephony_CallEnhance\n?',
