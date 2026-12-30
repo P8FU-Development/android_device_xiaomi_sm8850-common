@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import hashlib
+from pathlib import Path
+
 import extract_utils.tools
 from extract_utils.fixups_blob import (
     BlobFixupCtx,
@@ -26,6 +29,29 @@ from extract_utils.tools import (
 from extract_utils.utils import (
     run_cmd,
 )
+
+def blob_fixup_myron_pal_a2h(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    blob = Path(file_path)
+    content = blob.read_bytes()
+    # Only patch the PAL blob from myron OS4.0.8.0.XPMCNXM.
+    if hashlib.sha256(content).hexdigest() != (
+        '68de3eb2f4a5841c604385d2641bb82765cc2b63e15179b007b5b4d7e0c8d421'
+    ):
+        return
+
+    # The A2H level parameter unconditionally calls the Cirrus mixer setter.
+    # Myron uses Qualcomm haptics and has no "A2H Level" mixer control.
+    # Skip only that call. PAL already discards its result.
+    offset = 0x1508E0
+    nop = bytes.fromhex('1f 20 03 d5')
+    blob.write_bytes(content[:offset] + nop + content[offset + len(nop):])
+
 
 def blob_fixup_miface_weak_nonsecure(
     ctx: BlobFixupCtx,
@@ -81,6 +107,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libar-pal.so': blob_fixup()
+        .call(blob_fixup_myron_pal_a2h),
     'vendor/etc/init/qcrilNrd.rc': blob_fixup()
         .regex_replace(
             r'(?ms)^# MIUI ADD: Telephony_CallEnhance\n.*?^# END Telephony_CallEnhance\n?',
