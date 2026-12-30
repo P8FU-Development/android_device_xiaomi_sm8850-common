@@ -450,6 +450,17 @@ internal class MiSoundController private constructor(
             releaseViper()
         }
         try {
+            if (managedEngine && enabled && speakerRoute && config.engine != ENGINE_BOSE_BALANCED) {
+                // Finish stopping MiSound before publishing another engine. Publishing first
+                // can move the session-0 chain while the old effect is still sending commands.
+                releaseMiSoundForEngineSwitch()
+            }
+        } catch (error: RuntimeException) {
+            Log.w(TAG, "Waiting for MiSound to stop before switching engines", error)
+            scheduleApply(5000L)
+            return
+        }
+        try {
             setEnginePolicy(if (enabled && speakerRoute) config.engine else ENGINE_OFF)
         } catch (error: RuntimeException) {
             Log.e(TAG, "Cannot set audio engine policy", error)
@@ -618,27 +629,25 @@ internal class MiSoundController private constructor(
         scheduleApply()
     }
 
-    // On myron LunarisDolby owns the DAP effect. AudioFlinger enforces the
-    // engine selection without broadcasting legacy vendor parameters.
-    private fun applyLunarisDolby(): Boolean {
-        // Only stop a MiSound instance we already own. Creating one here
-        // initializes its HAL context even when Dolby is the selected engine.
-        val miSound = miSoundEffect
-        if (miSound != null) {
-            if (!miSound.hasControl()) throw ControlLostException("MiSoundAudioEffect does not own control")
+    private fun releaseMiSoundForEngineSwitch() {
+        val miSound = miSoundEffect ?: return
+        if (miSound.enabled) {
+            if (!miSound.hasControl()) {
+                throw ControlLostException("MiSoundAudioEffect does not own control")
+            }
             if (expectedMiSoundEnabled != false) disableMiSoundHandle(miSound)
-            miSound.setControlStatusListener(null)
-            miSound.setEnableStatusListener(null)
-            miSound.release()
-            miSoundEffect = null
-            expectedMiSoundEnabled = null
-            invalidateMiSoundCaches()
         }
-        return true
+        miSound.setControlStatusListener(null)
+        miSound.setEnableStatusListener(null)
+        miSound.release()
+        miSoundEffect = null
+        expectedMiSoundEnabled = null
+        invalidateMiSoundCaches()
     }
 
     private fun applyDolbyClassic(config: AudioConfig, volume: Int, scene: Int?): Boolean {
-        if (managedEngine) return applyLunarisDolby()
+        // LunarisDolby owns the DAP effect on myron.
+        if (managedEngine) return true
         val dolby = ensureDolbyHandle() ?: return false
         val miSound = if (boseEnabled) ensureMiSoundHandle() else miSoundEffect
 
