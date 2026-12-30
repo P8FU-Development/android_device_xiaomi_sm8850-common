@@ -266,3 +266,6 @@ vendor.miface.               u:object_r:vendor_miface_prop:s0
 
 # VisDisplay (Novatek D2)
 vendor.novatek.dualdpu.ack             u:object_r:vendor_novatek_dualdpu_ack_prop:s0 exact string
+
+# Xiaomi dumpstate reports support for its subsystem log pipe.
+vendor.dumpstate.subsystem_pipe_supported u:object_r:vendor_dumpstate_subsystem_pipe_prop:s0 exact string

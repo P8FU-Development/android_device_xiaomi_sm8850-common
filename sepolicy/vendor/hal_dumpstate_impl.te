@@ -8,3 +8,6 @@ allow hal_dumpstate_impl vfat:file rw_file_perms;
 binder_use(hal_dumpstate_impl)
 hal_server_domain(hal_dumpstate_impl, hal_dumpstate)
 init_daemon_domain(hal_dumpstate_impl)
+
+# Xiaomi dumpstate reports support for its subsystem log pipe.
+set_prop(hal_dumpstate_impl, vendor_dumpstate_subsystem_pipe_prop)
