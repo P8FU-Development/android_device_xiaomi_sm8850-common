@@ -160,7 +160,8 @@ vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 vendor.wv.oemcrypto.debug.enable_prov40=true
 
 # AVF
-ro.vendor.qtvm.auto.start=oemvm
+# Devices that need additional VMs can override this default.
+ro.vendor.qtvm.auto.start?=oemvm
 vendor.xiaomi.oemvm.version=20250715
 
 # Fingerprint
