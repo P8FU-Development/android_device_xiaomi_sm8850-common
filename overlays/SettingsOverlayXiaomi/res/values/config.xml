@@ -72,4 +72,8 @@
 
     <!-- Whether Settings should open a separate camera preview during face enrollment -->
     <bool name="config_face_enroll_hal_owns_camera">true</bool>
+
+    <!-- MiFace's 4:3 landscape preview is displayed in portrait orientation. -->
+    <integer name="face_preview_aspect_width">3</integer>
+    <integer name="face_preview_aspect_height">4</integer>
 </resources>
