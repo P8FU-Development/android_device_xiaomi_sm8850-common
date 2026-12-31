@@ -129,6 +129,18 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/etc/media_profiles_canoe_sku1.xml',
+        'vendor/etc/media_profiles_canoe_sku2.xml',
+        'vendor/etc/media_profiles_canoe_sku3.xml',
+        'vendor/etc/media_profiles_canoe_v1.xml',
+        'vendor/etc/media_profiles_canoe_v2.xml',
+        'vendor/etc/media_profiles_canoe_v3.xml',
+    ): blob_fixup()
+        # MediaRecorder has no encoder IDs for these stock capability entries.
+        .regex_replace(
+            r'(<AudioEncoderCap name="(?:heaacps|lpcm)"\s+enabled=")true(")',
+            r'\g<1>false\2'),
     'vendor/lib64/libar-pal.so': blob_fixup()
         .call(blob_fixup_myron_pal_a2h),
     'vendor/lib64/libqcodec2_v4l2codec.so': blob_fixup()
