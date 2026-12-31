@@ -164,6 +164,9 @@ vendor.wv.oemcrypto.debug.enable_prov40=true
 ro.vendor.qtvm.auto.start?=oemvm
 vendor.xiaomi.oemvm.version=20250715
 
+# Face
+ro.vendor.miface.started=true
+
 # Fingerprint
 persist.vendor.fingerprint.type=udfps
 
