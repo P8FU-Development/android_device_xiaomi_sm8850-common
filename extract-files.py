@@ -75,6 +75,36 @@ def blob_fixup_myron_codec2_metadata_offset(
     blob.write_bytes(content[:offset] + nop + content[offset + len(nop):])
 
 
+def blob_fixup_myron_acdb_optional_delta_log(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    blob = Path(file_path)
+    content = blob.read_bytes()
+    # Only patch the libar-acdb blob extracted from myron OS4.0.8.0.XPMCNXM.
+    if hashlib.sha256(content).hexdigest() != (
+        '6fa6cc4e81f551904bfa3845055675e688be6e42c02a3f776140c95c0fb9afce'
+    ):
+        return
+
+    # AcdbDeltaDataCmdSave returns success if no delta manager exists. Change
+    # only this optional no-op's log gate from AR_ERROR to AR_DEBUG.
+    patches = (
+        (0x3B364, bytes.fromhex('a8 01 08 36'), bytes.fromhex('a8 01 10 36')),
+        (0x3B388, bytes.fromhex('40 00 80 52'), bytes.fromhex('80 00 80 52')),
+    )
+    if not all(content[offset:offset + 4] == old for offset, old, _ in patches):
+        return
+
+    updated = bytearray(content)
+    for offset, _, replacement in patches:
+        updated[offset:offset + 4] = replacement
+    blob.write_bytes(updated)
+
+
 def blob_fixup_miface_weak_nonsecure(
     ctx: BlobFixupCtx,
     file: File,
@@ -145,6 +175,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(blob_fixup_myron_pal_a2h),
     'vendor/lib64/libqcodec2_v4l2codec.so': blob_fixup()
         .call(blob_fixup_myron_codec2_metadata_offset),
+    'vendor/lib64/libar-acdb.so': blob_fixup()
+        .call(blob_fixup_myron_acdb_optional_delta_log),
     'vendor/etc/init/qcrilNrd.rc': blob_fixup()
         .regex_replace(
             r'(?ms)^# MIUI ADD: Telephony_CallEnhance\n.*?^# END Telephony_CallEnhance\n?',
