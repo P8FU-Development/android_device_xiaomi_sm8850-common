@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="performance_status_title">Производительность</string>
+    <string name="performance_status_summary">Энергосбережение, термоограничения и диагностика CPU/GPU</string>
+    <string name="performance_status_battery_saver">Энергосбережение</string>
+    <string name="performance_status_on">Включено</string>
+    <string name="performance_status_off">Выключено</string>
+    <string name="performance_status_thermal">Уровень термоограничения по данным Android</string>
+    <string name="performance_status_thermal_none">Android не сообщает об ограничениях</string>
+    <string name="performance_status_thermal_light">Низкий</string>
+    <string name="performance_status_thermal_moderate">Умеренный</string>
+    <string name="performance_status_thermal_severe">Сильный</string>
+    <string name="performance_status_thermal_critical">Критический</string>
+    <string name="performance_status_thermal_emergency">Аварийный</string>
+    <string name="performance_status_thermal_shutdown">Порог отключения</string>
+    <string name="performance_status_diagnostics">Диагностика</string>
+</resources>

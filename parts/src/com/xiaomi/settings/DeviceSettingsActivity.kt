@@ -17,10 +17,9 @@ import com.android.settingslib.collapsingtoolbar.R as SettingsLibR
 import com.xiaomi.settings.audio.ClearSpeakerActivity
 import com.xiaomi.settings.audio.MiSoundSettingsActivity
 import com.xiaomi.settings.battery.ChargingSettingsActivity
-import com.xiaomi.settings.cpu.CpuStatusActivity
-import com.xiaomi.settings.gpu.GpuStatusActivity
 import com.xiaomi.settings.kernel.KernelInfoActivity
 import com.xiaomi.settings.memory.MemoryStatusActivity
+import com.xiaomi.settings.performance.PerformanceStatusActivity
 import com.xiaomi.settings.touch.TouchSettingsActivity
 import com.xiaomi.thermalscene.ThermalSettingsActivity
 import com.xiaomi.visdisplay.VisDisplaySettingsActivity
@@ -69,10 +68,8 @@ class DeviceSettingsFragment : PreferenceFragmentCompat() {
         addPage(power, R.string.device_thermal_title, R.string.device_thermal_summary,
             R.drawable.device_thermal, requireContext().packageName,
             ThermalSettingsActivity::class.java.name)
-        addPage(power, R.string.cpu_status_title, R.string.cpu_status_summary,
-            R.drawable.device_cpu, requireContext().packageName, CpuStatusActivity::class.java.name)
-        addPage(power, R.string.gpu_status_title, R.string.gpu_status_summary,
-            R.drawable.device_cpu, requireContext().packageName, GpuStatusActivity::class.java.name)
+        addPage(power, R.string.performance_status_title, R.string.performance_status_summary,
+            R.drawable.device_cpu, requireContext().packageName, PerformanceStatusActivity::class.java.name)
         addPage(power, R.string.kernel_info_title, R.string.kernel_info_summary,
             R.drawable.device_cpu, requireContext().packageName, KernelInfoActivity::class.java.name)
         addPage(power, R.string.memory_status_title, R.string.memory_status_summary,
