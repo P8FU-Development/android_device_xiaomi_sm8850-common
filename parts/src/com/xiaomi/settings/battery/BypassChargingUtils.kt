@@ -165,6 +165,9 @@ object BypassChargingUtils {
         } catch (e: IOException) {
             Log.e(TAG, "Failed to write '$command' to $node", e)
             false
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied writing '$command' to $node", e)
+            false
         }
     }
 
@@ -177,6 +180,9 @@ object BypassChargingUtils {
                 .toList()
         } catch (e: IOException) {
             Log.e(TAG, "Failed to read $node", e)
+            emptyList()
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied reading $node", e)
             emptyList()
         }
     }
