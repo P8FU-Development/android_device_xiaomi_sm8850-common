@@ -33,11 +33,11 @@
     <string name="touch_sampling_battery_summary">Повышенная частота опроса может увеличить расход энергии. Если в повседневных задачах разницы не видно, можно оставить стандартный режим.</string>
     <string name="touch_test_title">Тест касаний</string>
     <string name="touch_test_summary">Проверить мультитач и сравнить частоту событий в разных режимах</string>
-    <string name="touch_test_instructions">Водите одним или несколькими пальцами внутри рамки. Тест считает, как часто Android передаёт приложению данные о движении. Это не аппаратная частота опроса.</string>
+    <string name="touch_test_instructions">Водите одним или несколькими пальцами внутри рамки. Среднее и пик считаются до нажатия «Очистить». Тест измеряет частоту отсчётов движения в приложении, а не аппаратный опрос сенсора.</string>
     <string name="touch_test_area">Область проверки касаний</string>
-    <string name="touch_test_stats">Пик одновременных касаний: %1$d\nОтсчёты движения: %2$s</string>
+    <string name="touch_test_stats">Максимум одновременных касаний: %1$d\nТекущая частота: %2$s\nСредняя: %3$s\nПиковая: %4$s</string>
     <string name="touch_test_events_per_sec">%1$d в секунду</string>
-    <string name="touch_test_no_samples">Продолжайте движение для замера</string>
+    <string name="touch_test_no_samples">—</string>
     <string name="touch_test_clear">Очистить</string>
 
     <!-- eSIM slot selection -->

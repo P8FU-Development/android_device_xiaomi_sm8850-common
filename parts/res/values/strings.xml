@@ -33,11 +33,11 @@
     <string name="touch_sampling_battery_summary">High sampling may use more power. For everyday use, choose standard mode if you do not notice a difference.</string>
     <string name="touch_test_title">Touch test</string>
     <string name="touch_test_summary">Check multitouch and compare event rates between modes</string>
-    <string name="touch_test_instructions">Move one or more fingers inside the box. The rate counts motion samples delivered to Android apps. It is not the hardware polling rate.</string>
+    <string name="touch_test_instructions">Move one or more fingers inside the box. Average and peak cover this test until you tap Clear. The rates measure motion samples delivered to the app, not hardware polling.</string>
     <string name="touch_test_area">Touch test area</string>
-    <string name="touch_test_stats">Peak simultaneous touches: %1$d\nMotion samples: %2$s</string>
+    <string name="touch_test_stats">Peak simultaneous touches: %1$d\nCurrent: %2$s\nAverage: %3$s\nPeak: %4$s</string>
     <string name="touch_test_events_per_sec">%1$d per second</string>
-    <string name="touch_test_no_samples">Keep moving to measure</string>
+    <string name="touch_test_no_samples">—</string>
     <string name="touch_test_clear">Clear</string>
 
     <!-- eSIM slot selection -->

@@ -23,19 +23,22 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import com.google.android.material.color.MaterialColors
 import com.xiaomi.settings.R
-import java.util.ArrayDeque
 import kotlin.math.roundToInt
 
 class TouchTestDialog : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val context = requireContext()
         val stats = TextView(context)
-        val pad = TestPad(context) { peak, rate ->
+        val pad = TestPad(context) { peakTouches, samples ->
+            fun formatRate(rate: Int?): String =
+                rate?.let { context.getString(R.string.touch_test_events_per_sec, it) }
+                    ?: context.getString(R.string.touch_test_no_samples)
             stats.text = context.getString(
                 R.string.touch_test_stats,
-                peak,
-                rate?.let { context.getString(R.string.touch_test_events_per_sec, it) }
-                    ?: context.getString(R.string.touch_test_no_samples),
+                peakTouches,
+                formatRate(samples.current),
+                formatRate(samples.average),
+                formatRate(samples.peak),
             )
         }
         val content = LinearLayout(context).apply {
@@ -66,9 +69,10 @@ class TouchTestDialog : DialogFragment() {
             }
     }
 
-    private class TestPad(context: Context, private val report: (Int, Int?) -> Unit) : View(context) {
+    private class TestPad(context: Context, private val report: (Int, TouchSampleStats) -> Unit) :
+        View(context) {
         private val points = mutableListOf<PointF>()
-        private val times = ArrayDeque<Long>()
+        private val samples = TouchSampleStats()
         private val accent = MaterialColors.getColor(this, android.R.attr.colorAccent, Color.CYAN)
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = accent
@@ -76,7 +80,6 @@ class TouchTestDialog : DialogFragment() {
             strokeWidth = context.dp(2).toFloat()
         }
         private var peak = 0
-        private var rate: Int? = null
         private var lastReport = 0L
 
         init {
@@ -89,11 +92,10 @@ class TouchTestDialog : DialogFragment() {
 
         fun reset() {
             points.clear()
-            times.clear()
+            samples.reset()
             peak = 0
-            rate = null
             lastReport = 0
-            report(peak, rate)
+            report(peak, samples)
             invalidate()
         }
 
@@ -110,19 +112,14 @@ class TouchTestDialog : DialogFragment() {
             val action = event.actionMasked
             if (action == MotionEvent.ACTION_DOWN) {
                 parent.requestDisallowInterceptTouchEvent(true)
-                times.clear()
-                rate = null
+                samples.beginGesture()
             }
             if (action == MotionEvent.ACTION_MOVE) {
                 // Android can deliver several samples in one MotionEvent.
                 for (index in 0 until event.historySize) {
-                    addSample(event.getHistoricalEventTimeNanos(index))
+                    samples.addSample(event.getHistoricalEventTimeNanos(index))
                 }
-                addSample(event.eventTimeNanos)
-                val interval = if (times.size >= 2) times.last - times.first else 0L
-                if (interval >= 200_000_000L) {
-                    rate = ((times.size - 1) * 1_000_000_000.0 / interval).roundToInt()
-                }
+                samples.addSample(event.eventTimeNanos)
             }
             points.clear()
             if (action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL) {
@@ -140,17 +137,12 @@ class TouchTestDialog : DialogFragment() {
             }
             val now = SystemClock.uptimeMillis()
             if (action != MotionEvent.ACTION_MOVE || now - lastReport >= 200L) {
-                report(peak, rate)
+                samples.update()
+                report(peak, samples)
                 lastReport = now
             }
             invalidate()
             return true
-        }
-
-        private fun addSample(time: Long) {
-            if (times.isNotEmpty() && time <= times.last) return
-            times.addLast(time)
-            while (time - times.first > 1_000_000_000L) times.removeFirst()
         }
     }
 }
