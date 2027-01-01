@@ -50,6 +50,7 @@
 
         <service
             android:name=".touch.TouchReportRateService"
+            android:exported="false"
             android:singleUser="true">
         </service>
 

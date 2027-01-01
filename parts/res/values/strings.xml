@@ -8,13 +8,37 @@
     <string name="app_name">Xiaomi Parts</string>
 
     <!-- Touch settings -->
-    <string name="touch_title">Touch Sampling Rate</string>
+    <string name="touch_title">Touch response</string>
     <string name="touch_high_sampling_rate_title">High Touch Sampling Rate</string>
     <string name="touch_high_sampling_rate_summary">Faster response to touch input</string>
-    <string name="touch_sampling_info_title">What changes</string>
-    <string name="touch_sampling_info_summary">The touchscreen reports touch input more often. Display refresh rate is unchanged.</string>
-    <string name="touch_sampling_battery_title">Battery use</string>
-    <string name="touch_sampling_battery_summary">Higher touch polling may slightly increase power use.</string>
+    <string name="touch_status_title">Current status</string>
+    <string name="touch_hardware_status_title">Mode reported by the touchscreen</string>
+    <string name="touch_mode_checking">Checking…</string>
+    <string name="touch_mode_standard">Standard</string>
+    <string name="touch_mode_high">High</string>
+    <string name="touch_mode_mixed">Touchscreen settings disagree</string>
+    <string name="touch_mode_unavailable">Could not read</string>
+    <string name="touch_display_refresh_rate_title">Display refresh rate</string>
+    <string name="touch_display_refresh_rate_hz">%1$.1f Hz</string>
+    <string name="touch_tools_title">Tools</string>
+    <string name="touch_reapply_title">Reapply selected mode</string>
+    <string name="touch_reapply_summary">Send the saved setting to the touchscreen and check its status again</string>
+    <string name="touch_reset_title">Restore standard mode</string>
+    <string name="touch_reset_summary">Turn off high touch sampling</string>
+    <string name="touch_save_failed">Could not save the selected touch mode</string>
+    <string name="touch_apply_failed">Could not request a touch mode change</string>
+    <string name="touch_sampling_info_title">When to use high sampling</string>
+    <string name="touch_sampling_info_link">Games, display refresh rate and battery use</string>
+    <string name="touch_sampling_info_summary">Try high sampling for games that benefit from faster touch input. It changes how often the touchscreen reports input. Display refresh rate controls how often the screen draws a new frame and is a separate setting.</string>
+    <string name="touch_sampling_battery_summary">High sampling may use more power. For everyday use, choose standard mode if you do not notice a difference.</string>
+    <string name="touch_test_title">Touch test</string>
+    <string name="touch_test_summary">Check multitouch and compare event rates between modes</string>
+    <string name="touch_test_instructions">Move one or more fingers inside the box. The rate counts motion samples delivered to Android apps. It is not the hardware polling rate.</string>
+    <string name="touch_test_area">Touch test area</string>
+    <string name="touch_test_stats">Peak simultaneous touches: %1$d\nMotion samples: %2$s</string>
+    <string name="touch_test_events_per_sec">%1$d per second</string>
+    <string name="touch_test_no_samples">Keep moving to measure</string>
+    <string name="touch_test_clear">Clear</string>
 
     <!-- eSIM slot selection -->
     <string name="esim_settings_title">eSIM</string>

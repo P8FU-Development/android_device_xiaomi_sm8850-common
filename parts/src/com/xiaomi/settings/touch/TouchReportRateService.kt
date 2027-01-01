@@ -20,6 +20,8 @@ import android.util.Log
 
 class TouchReportRateService : Service() {
 
+    enum class Mode { STANDARD, HIGH, MIXED, UNAVAILABLE }
+
     private lateinit var handlerThread: HandlerThread
     private lateinit var handler: Handler
     private lateinit var settingObserver: ContentObserver
@@ -82,11 +84,15 @@ class TouchReportRateService : Service() {
             handler,
             Context.RECEIVER_NOT_EXPORTED,
         )
-        handler.post(applyRunnable)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (DEBUG) Log.d(TAG, "onStartCommand")
+        handler.post {
+            retryCount = 0
+            handler.removeCallbacks(applyRunnable)
+            applyRunnable.run()
+        }
         return START_STICKY
     }
 
@@ -116,17 +122,30 @@ class TouchReportRateService : Service() {
 
         fun isReportRateWritable(): Boolean = TouchFeatureWrapper.isServiceAvailable()
 
-        fun applyReportRate(context: Context): Boolean {
-            val value =
-                Settings.System.getIntForUser(
-                    context.contentResolver,
-                    SETTING_KEY,
-                    DEFAULT_VALUE,
-                    UserHandle.USER_CURRENT,
-                )
-            if (DEBUG) Log.d(TAG, "applyReportRate: $value")
+        fun readMode(): Mode {
+            val game = TouchFeatureWrapper.getModeCurValue(TOUCH_ID, MODE_GAME_MODE)
+            val active = TouchFeatureWrapper.getModeCurValue(TOUCH_ID, MODE_ACTIVE_MODE)
+            return when {
+                (game != 0 && game != 1) || (active != 0 && active != 1) -> Mode.UNAVAILABLE
+                game != active -> Mode.MIXED
+                game == 1 -> Mode.HIGH
+                else -> Mode.STANDARD
+            }
+        }
 
-            return if (value == 1) {
+        fun isHighRateSelected(context: Context): Boolean =
+            Settings.System.getIntForUser(
+                context.contentResolver,
+                SETTING_KEY,
+                DEFAULT_VALUE,
+                UserHandle.USER_CURRENT,
+            ) == 1
+
+        private fun applyReportRate(context: Context): Boolean {
+            val highRate = isHighRateSelected(context)
+            if (DEBUG) Log.d(TAG, "applyReportRate: highRate=$highRate")
+
+            return if (highRate) {
                 TouchFeatureWrapper.setModeValue(TOUCH_ID, MODE_GAME_MODE, 1) &&
                     TouchFeatureWrapper.setModeValue(TOUCH_ID, MODE_ACTIVE_MODE, 1)
             } else {

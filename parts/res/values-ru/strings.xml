@@ -8,13 +8,37 @@
     <string name="app_name">Xiaomi Parts</string>
 
     <!-- Touch settings -->
-    <string name="touch_title">Частота опроса сенсорного экрана</string>
+    <string name="touch_title">Отклик на касания</string>
     <string name="touch_high_sampling_rate_title">Высокая частота опроса сенсора</string>
     <string name="touch_high_sampling_rate_summary">Более быстрый отклик на касания</string>
-    <string name="touch_sampling_info_title">Что изменится</string>
-    <string name="touch_sampling_info_summary">Сенсор будет чаще передавать касания. Частота обновления экрана не меняется.</string>
-    <string name="touch_sampling_battery_title">Расход батареи</string>
-    <string name="touch_sampling_battery_summary">В высоком режиме расход энергии может немного увеличиться.</string>
+    <string name="touch_status_title">Текущее состояние</string>
+    <string name="touch_hardware_status_title">Режим по данным сенсора</string>
+    <string name="touch_mode_checking">Проверяем…</string>
+    <string name="touch_mode_standard">Стандартный</string>
+    <string name="touch_mode_high">Повышенный</string>
+    <string name="touch_mode_mixed">Параметры сенсора не совпадают</string>
+    <string name="touch_mode_unavailable">Не удалось прочитать</string>
+    <string name="touch_display_refresh_rate_title">Частота обновления экрана</string>
+    <string name="touch_display_refresh_rate_hz">%1$.1f Гц</string>
+    <string name="touch_tools_title">Инструменты</string>
+    <string name="touch_reapply_title">Применить выбранный режим заново</string>
+    <string name="touch_reapply_summary">Повторно передать настройку сенсору и проверить его состояние</string>
+    <string name="touch_reset_title">Вернуть стандартный режим</string>
+    <string name="touch_reset_summary">Выключить повышенную частоту опроса</string>
+    <string name="touch_save_failed">Не удалось сохранить выбранный режим</string>
+    <string name="touch_apply_failed">Не удалось запросить смену режима</string>
+    <string name="touch_sampling_info_title">Когда повышать частоту опроса</string>
+    <string name="touch_sampling_info_link">Игры, частота обновления и расход батареи</string>
+    <string name="touch_sampling_info_summary">Попробуйте повышенный режим в играх, где важен быстрый отклик. Он меняет частоту передачи данных о касаниях. Частота обновления определяет, как часто экран рисует новый кадр, и настраивается отдельно.</string>
+    <string name="touch_sampling_battery_summary">Повышенная частота опроса может увеличить расход энергии. Если в повседневных задачах разницы не видно, можно оставить стандартный режим.</string>
+    <string name="touch_test_title">Тест касаний</string>
+    <string name="touch_test_summary">Проверить мультитач и сравнить частоту событий в разных режимах</string>
+    <string name="touch_test_instructions">Водите одним или несколькими пальцами внутри рамки. Тест считает, как часто Android передаёт приложению данные о движении. Это не аппаратная частота опроса.</string>
+    <string name="touch_test_area">Область проверки касаний</string>
+    <string name="touch_test_stats">Пик одновременных касаний: %1$d\nОтсчёты движения: %2$s</string>
+    <string name="touch_test_events_per_sec">%1$d в секунду</string>
+    <string name="touch_test_no_samples">Продолжайте движение для замера</string>
+    <string name="touch_test_clear">Очистить</string>
 
     <!-- eSIM slot selection -->
     <string name="esim_settings_title">eSIM</string>

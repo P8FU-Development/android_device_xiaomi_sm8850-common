@@ -85,6 +85,20 @@ object TouchFeatureWrapper {
     fun isServiceAvailable(): Boolean =
         ServiceManager.isDeclared("${ITouchFeature.DESCRIPTOR}/default")
 
+    fun getModeCurValue(type: Int, mode: Int): Int? {
+        val tf = getTouchFeature() ?: return null
+        return try {
+            tf.getModeCurValue(type, mode).takeIf { it >= 0 }
+        } catch (e: RemoteException) {
+            clearIfSame(tf)
+            Log.w(TAG, "Could not read touch mode $mode", e)
+            null
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Could not read touch mode $mode", e)
+            null
+        }
+    }
+
     fun setModeValue(type: Int, mode: Int, value: Int): Boolean {
         val tf =
             getTouchFeature()
