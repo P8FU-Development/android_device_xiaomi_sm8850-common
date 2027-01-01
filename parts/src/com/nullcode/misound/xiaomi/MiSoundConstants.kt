@@ -33,7 +33,6 @@ class MiSoundConstants {
         const val MISOUND_PARAM_VOLUME = 30                  // speaker volume index (0..150)
         const val MISOUND_PARAM_SUPER_EFFECT_PROFILE = 31    // 0/1/2 off/intelligent/standard
 
-        const val PROP_BOSE_EFFECT_ENABLE = "ro.vendor.audio.bose.effect.enable"
         const val SPEAKER_VOLUME_MAX = 150
         const val TUNING_VOL_SMALL_MAX = 40
         const val TUNING_VOL_MEDIUM_MAX = 120

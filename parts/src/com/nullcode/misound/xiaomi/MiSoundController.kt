@@ -51,7 +51,6 @@ import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.MISOUND_PARAM_EFFE
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.MODE_OFF
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.MODE_SETTING_KEY
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.PREF_ENABLE
-import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.PROP_BOSE_EFFECT_ENABLE
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.SETTING_KEY
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.SETTING_KEY_3D_SURROUND
 import com.nullcode.misound.xiaomi.MiSoundConstants.Companion.SETTING_KEY_DOLBY_DIALOG_AMOUNT
@@ -82,7 +81,7 @@ import kotlin.math.roundToInt
  *  - Bose Classic (default): [DolbyAudioEffect] (`libhwdapaidl.so` + `dax-default.xml`)
  *  - Bose Balanced: [MiSoundAudioEffect] (`libmisoundfx_aosp_aidl_ext.so`)
  *
- * When `ro.vendor.audio.bose.effect.enable` is true, speaker-only route gating,
+ * On Myron or when Bose speaker tunings are available, speaker-only route gating,
  * volume-bucketed Dolby tuning, and MiSound volume index updates are enabled.
  * Handles are retained across route/engine transitions and only released if
  * `audioserver` restarts, avoiding `EffectImpl::close()` churn and control wars
@@ -145,8 +144,7 @@ internal class MiSoundController private constructor(
         DolbyAudioEffect.loadSpeakerAudioOptimizerTunings()
     }
     private val boseEnabled =
-        SystemProperties.getBoolean(PROP_BOSE_EFFECT_ENABLE, false) ||
-            dolbyBaseAobs.containsKey("speaker_bass")
+        android.os.Build.DEVICE == "myron" || dolbyBaseAobs.containsKey("speaker_bass")
     private val thread = HandlerThread("MiSoundController").apply { start() }
     private val worker = Handler(thread.looper)
     private val executor = Executor { worker.post(it) }
