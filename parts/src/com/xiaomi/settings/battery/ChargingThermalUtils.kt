@@ -29,16 +29,37 @@ object ChargingThermalUtils {
     }
 
     fun setCutoff(context: Context, tempC: Int): Boolean {
-        val written = writeNode(tempC)
-        if (written) {
+        val previous = try {
+            SYSFS_NODE.readText().trim().toInt()
+        } catch (e: IOException) {
+            Log.e(TAG, "Failed to read $SYSFS_NODE", e)
+            return false
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied reading $SYSFS_NODE", e)
+            return false
+        } catch (e: NumberFormatException) {
+            Log.e(TAG, "Invalid value in $SYSFS_NODE", e)
+            return false
+        }
+        if (!writeNode(tempC)) return false
+        val saved = try {
             Settings.System.putIntForUser(
                 context.contentResolver,
                 SETTING_KEY,
                 tempC,
                 UserHandle.USER_CURRENT,
             )
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "Failed to save charging cutoff temperature", e)
+            false
         }
-        return written
+        if (!saved) {
+            Log.e(TAG, "Failed to save charging cutoff temperature; restoring $previous C")
+            if (!writeNode(previous)) {
+                Log.e(TAG, "Failed to restore charging cutoff temperature")
+            }
+        }
+        return saved
     }
 
     fun restore(context: Context) {
@@ -56,6 +77,9 @@ object ChargingThermalUtils {
             true
         } catch (e: IOException) {
             Log.e(TAG, "Failed to write $SYSFS_NODE=$tempC", e)
+            false
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied writing $SYSFS_NODE", e)
             false
         }
     }
