@@ -6,6 +6,7 @@
 package com.xiaomi.settings.touch
 
 import android.content.Context
+import android.database.ContentObserver
 import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.os.Handler
@@ -38,6 +39,11 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
     private lateinit var reapply: Preference
     private var displayManager: DisplayManager? = null
     private var statusRequest = 0
+    private val settingObserver = object : ContentObserver(mainHandler) {
+        override fun onChange(selfChange: Boolean) {
+            if (isResumed) refreshStatus(STATUS_RETRIES)
+        }
+    }
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) {}
         override fun onDisplayRemoved(displayId: Int) {}
@@ -83,6 +89,12 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
 
     override fun onResume() {
         super.onResume()
+        requireContext().contentResolver.registerContentObserver(
+            Settings.System.getUriFor(TouchReportRateService.SETTING_KEY),
+            false,
+            settingObserver,
+            UserHandle.USER_CURRENT,
+        )
         displayManager = requireContext().getSystemService(DisplayManager::class.java)?.also {
             it.registerDisplayListener(displayListener, mainHandler)
         }
@@ -91,6 +103,7 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
     }
 
     override fun onPause() {
+        requireContext().contentResolver.unregisterContentObserver(settingObserver)
         displayManager?.unregisterDisplayListener(displayListener)
         displayManager = null
         statusRequest++
@@ -100,12 +113,7 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
     private fun selectMode(high: Boolean): Boolean {
         val context = requireContext()
         val saved = try {
-            Settings.System.putIntForUser(
-                context.contentResolver,
-                TouchReportRateService.SETTING_KEY,
-                if (high) 1 else 0,
-                UserHandle.USER_CURRENT,
-            )
+            TouchReportRateService.setHighRateSelected(context, high)
         } catch (e: RuntimeException) {
             Log.w(TAG, "Could not save touch mode", e)
             false

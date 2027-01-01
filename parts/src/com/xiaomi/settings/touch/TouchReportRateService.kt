@@ -141,6 +141,14 @@ class TouchReportRateService : Service() {
                 UserHandle.USER_CURRENT,
             ) == 1
 
+        fun setHighRateSelected(context: Context, high: Boolean): Boolean =
+            Settings.System.putIntForUser(
+                context.contentResolver,
+                SETTING_KEY,
+                if (high) 1 else 0,
+                UserHandle.USER_CURRENT,
+            )
+
         private fun applyReportRate(context: Context): Boolean {
             val highRate = isHighRateSelected(context)
             if (DEBUG) Log.d(TAG, "applyReportRate: highRate=$highRate")
