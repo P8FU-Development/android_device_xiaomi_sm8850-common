@@ -21,6 +21,8 @@
     <string name="touch_display_refresh_rate_title">Частота обновления экрана</string>
     <string name="touch_display_refresh_rate_hz">%1$.1f Гц</string>
     <string name="touch_tools_title">Инструменты</string>
+    <string name="touch_orientation_title">Учитывать поворот экрана</string>
+    <string name="touch_orientation_summary">Передавать ориентацию экрана фильтру краевых касаний. Уровень фильтрации не меняется.</string>
     <string name="touch_reapply_title">Применить выбранный режим заново</string>
     <string name="touch_reapply_summary">Повторно передать настройку сенсору и проверить его состояние</string>
     <string name="touch_reset_title">Вернуть стандартный режим</string>

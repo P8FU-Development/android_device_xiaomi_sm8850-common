@@ -26,6 +26,12 @@
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/touch_tools_title">
+        <SwitchPreferenceCompat
+            android:key="touch_sync_panel_orientation"
+            android:persistent="false"
+            android:enabled="false"
+            android:title="@string/touch_orientation_title"
+            android:summary="@string/touch_orientation_summary" />
         <Preference
             android:key="touch_test"
             android:title="@string/touch_test_title"

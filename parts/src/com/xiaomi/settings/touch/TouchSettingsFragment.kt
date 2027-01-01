@@ -17,6 +17,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
+import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.xiaomi.settings.R
@@ -37,6 +38,7 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
     private lateinit var hardwareStatus: Preference
     private lateinit var refreshRate: Preference
     private lateinit var reapply: Preference
+    private lateinit var orientation: SwitchPreferenceCompat
     private var displayManager: DisplayManager? = null
     private var statusRequest = 0
     private val settingObserver = object : ContentObserver(mainHandler) {
@@ -58,6 +60,19 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
         hardwareStatus = findPreference("touch_hardware_status")!!
         refreshRate = findPreference("touch_display_refresh_rate")!!
         reapply = findPreference("touch_reapply")!!
+        orientation = findPreference(TouchOrientationSync.KEY)!!
+        orientation.isVisible = TouchOrientationSync.isSupportedDevice()
+        orientation.setOnPreferenceChangeListener { _, value ->
+            val context = requireContext()
+            val saved = try {
+                TouchOrientationSync.setEnabled(context, value == true)
+            } catch (e: RuntimeException) {
+                Log.w(TAG, "Could not save touch orientation setting", e)
+                false
+            }
+            if (saved) requestApply(context) else showError(R.string.touch_save_failed)
+            saved
+        }
         switchBar.setOnPreferenceChangeListener { _, value -> selectMode(value == true) }
         reapply.setOnPreferenceClickListener {
             val context = requireContext()
@@ -99,6 +114,9 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
             it.registerDisplayListener(displayListener, mainHandler)
         }
         updateDisplayRefreshRate()
+        if (orientation.isVisible) {
+            orientation.isChecked = TouchOrientationSync.isEnabled(requireContext())
+        }
         refreshStatus(STATUS_RETRIES)
     }
 
@@ -163,9 +181,12 @@ class TouchSettingsFragment : SettingsBasePreferenceFragment() {
                 Log.w(TAG, "Could not check touch mode support", e)
                 false to Mode.UNAVAILABLE
             }
+            val orientationAvailable = available && TouchOrientationSync.isAvailable()
             mainHandler.post {
                 if (request != statusRequest || !isResumed) return@post
                 switchBar.isEnabled = available
+                // Always allow turning the feature off if the HAL becomes unavailable.
+                orientation.isEnabled = orientationAvailable || orientation.isChecked
                 reapply.isEnabled = available
                 findPreference<Preference>("touch_reset")!!.isEnabled = available
                 if (available && mode != expected && retries > 0) {
