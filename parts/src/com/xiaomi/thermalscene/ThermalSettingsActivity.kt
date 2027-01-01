@@ -14,6 +14,14 @@ import android.os.Bundle
 import android.preference.Preference
 import android.preference.PreferenceActivity
 import android.preference.SwitchPreference
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
 
 @Suppress("DEPRECATION")
 class ThermalSettingsActivity : PreferenceActivity(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -101,18 +109,49 @@ class ThermalSettingsActivity : PreferenceActivity(), SharedPreferences.OnShared
         val apps = packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
             .mapNotNull { it.activityInfo?.applicationInfo }
             .distinctBy { it.packageName }
-            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) {
-                packageManager.getApplicationLabel(it).toString()
-            })
-        val labels = apps.map { packageManager.getApplicationLabel(it).toString() }.toTypedArray()
-        AlertDialog.Builder(this)
+            .map { it.packageName to packageManager.getApplicationLabel(it).toString() }
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
+        var visibleApps = apps
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1,
+            apps.map { it.second }.toMutableList())
+        val search = EditText(this).apply {
+            setSingleLine(true)
+            setHint(R.string.thermal_apps_search_hint)
+        }
+        val list = ListView(this).apply { this.adapter = adapter }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(search, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            addView(list, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                (resources.displayMetrics.heightPixels * 0.55f).toInt()))
+        }
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.thermal_apps_title)
-            .setItems(labels) { _, which ->
-                val app = apps[which]
-                showAppScenePicker(app.packageName, labels[which])
-            }
+            .setView(content)
             .setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .create()
+        list.setOnItemClickListener { _, _, position, _ ->
+            val (packageName, label) = visibleApps[position]
+            dialog.dismiss()
+            showAppScenePicker(packageName, label)
+        }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim().orEmpty()
+                visibleApps = apps.filter { (packageName, label) ->
+                    label.contains(query, ignoreCase = true) ||
+                        packageName.contains(query, ignoreCase = true)
+                }
+                adapter.clear()
+                adapter.addAll(visibleApps.map { it.second })
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+        dialog.show()
     }
 
     private fun showAppScenePicker(packageName: String, label: String) {

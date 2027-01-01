@@ -5,6 +5,7 @@
     <string name="thermal_automatic">Автоматическое управление температурой</string>
     <string name="thermal_automatic_summary">Система автоматически переключает температурные режимы при смене активности.</string>
     <string name="thermal_current_scene">Текущий режим</string>
+    <string name="thermal_apps_search_hint">Поиск приложений или имён пакетов</string>
     <string name="thermal_apps_title">Режимы для приложений</string>
     <string name="thermal_apps_summary">Выберите режим для каждого приложения при автоматическом управлении.</string>
     <string name="thermal_app_automatic">Автоматически</string>

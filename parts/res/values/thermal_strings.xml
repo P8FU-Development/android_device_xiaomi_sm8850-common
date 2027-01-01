@@ -5,6 +5,7 @@
     <string name="thermal_automatic">Automatic thermal management</string>
     <string name="thermal_automatic_summary">The system switches thermal scenes automatically as your activity changes.</string>
     <string name="thermal_current_scene">Current scene</string>
+    <string name="thermal_apps_search_hint">Search apps or package names</string>
     <string name="thermal_apps_title">Per-app thermal scenes</string>
     <string name="thermal_apps_summary">Choose a scene for each app while automatic management is on.</string>
     <string name="thermal_app_automatic">Automatic</string>
