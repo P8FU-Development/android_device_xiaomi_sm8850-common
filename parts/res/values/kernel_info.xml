@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="kernel_info_title">Kernel information</string>
+    <string name="kernel_info_summary">Kernel version, device and Android build</string>
+    <string name="kernel_info_kernel">Kernel</string>
+    <string name="kernel_info_release">Release</string>
+    <string name="kernel_info_kernel_build">Kernel build</string>
+    <string name="kernel_info_arch">Architecture</string>
+    <string name="kernel_info_device">Device and Android</string>
+    <string name="kernel_info_model">Model</string>
+    <string name="kernel_info_codename">Device codename</string>
+    <string name="kernel_info_soc">System on chip</string>
+    <string name="kernel_info_android">Android version</string>
+    <string name="kernel_info_android_build">Android build ID</string>
+    <string name="kernel_info_copy">Copy report</string>
+</resources>
