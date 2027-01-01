@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/thermal_settings_title">
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="thermal_automatic"
+        android:persistent="false"
+        android:title="@string/thermal_automatic"
+        android:summary="@string/thermal_automatic_summary" />
+    <PreferenceCategory android:title="@string/thermal_status_category">
+        <Preference
+            android:key="thermal_current_scene"
+            android:title="@string/thermal_current_scene" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/thermal_options_category">
+        <Preference
+            android:key="thermal_apps"
+            android:title="@string/thermal_apps_title"
+            android:summary="@string/thermal_apps_summary"
+            android:widgetLayout="@layout/preference_widget_chevron" />
+        <Preference
+            android:key="thermal_scenarios"
+            android:title="@string/thermal_scenarios_title"
+            android:summary="@string/thermal_scenarios_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
