@@ -17,6 +17,7 @@ import com.android.settingslib.collapsingtoolbar.R as SettingsLibR
 import com.xiaomi.settings.audio.ClearSpeakerActivity
 import com.xiaomi.settings.audio.MiSoundSettingsActivity
 import com.xiaomi.settings.battery.ChargingSettingsActivity
+import com.xiaomi.settings.cpu.CpuStatusActivity
 import com.xiaomi.settings.touch.TouchSettingsActivity
 import com.xiaomi.thermalscene.ThermalSettingsActivity
 import com.xiaomi.visdisplay.VisDisplaySettingsActivity
@@ -65,6 +66,8 @@ class DeviceSettingsFragment : PreferenceFragmentCompat() {
         addPage(power, R.string.device_thermal_title, R.string.device_thermal_summary,
             R.drawable.device_thermal, requireContext().packageName,
             ThermalSettingsActivity::class.java.name)
+        addPage(power, R.string.cpu_status_title, R.string.cpu_status_summary,
+            R.drawable.device_cpu, requireContext().packageName, CpuStatusActivity::class.java.name)
     }
 
     private fun group(title: Int): PreferenceCategory =

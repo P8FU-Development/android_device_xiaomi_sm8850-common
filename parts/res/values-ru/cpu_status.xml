@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="cpu_status_title">Состояние процессора</string>
+    <string name="cpu_status_summary">Состояние ядер и группы частот</string>
+    <string name="cpu_status_refresh">Обновить данные</string>
+    <string name="cpu_status_online">Включённые ядра</string>
+    <string name="cpu_status_online_count">Включено: %1$d из %2$d · CPU %3$s</string>
+    <string name="cpu_status_online_list">CPU %1$s</string>
+    <string name="cpu_status_groups">Группы частот</string>
+    <string name="cpu_status_group_online">Включено: %1$d из %2$d</string>
+    <string name="cpu_status_group_max">Максимум для группы: %1$s МГц</string>
+    <string name="cpu_status_unavailable">Данные недоступны</string>
+    <string name="cpu_status_note">Включённое ядро может простаивать или быть временно припарковано планировщиком.</string>
+</resources>
