@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="cpu_status_title">Состояние процессора</string>
-    <string name="cpu_status_summary">Состояние ядер и группы частот</string>
+    <string name="cpu_status_summary">Состояние ядер, регуляторы и пределы частот</string>
     <string name="cpu_status_refresh">Обновить данные</string>
     <string name="cpu_status_online">Включённые ядра</string>
     <string name="cpu_status_online_count">Включено: %1$d из %2$d · CPU %3$s</string>
@@ -10,6 +10,12 @@
     <string name="cpu_status_groups">Группы частот</string>
     <string name="cpu_status_group_online">Включено: %1$d из %2$d</string>
     <string name="cpu_status_group_max">Максимум для группы: %1$s МГц</string>
+    <string name="cpu_status_group_driver">Драйвер частоты: %1$s</string>
+    <string name="cpu_status_group_governor">Регулятор частоты: %1$s</string>
+    <string name="cpu_status_group_scaling_range">Текущие пределы: %1$s–%2$s МГц</string>
+    <string name="cpu_status_group_scaling_min">Текущий минимум: %1$s МГц</string>
+    <string name="cpu_status_group_scaling_max">Текущий максимум: %1$s МГц</string>
+    <string name="cpu_status_group_scaling_unavailable">Текущие пределы недоступны</string>
     <string name="cpu_status_unavailable">Данные недоступны</string>
     <string name="cpu_status_note">Включённое ядро может простаивать или быть временно припарковано планировщиком.</string>
 </resources>

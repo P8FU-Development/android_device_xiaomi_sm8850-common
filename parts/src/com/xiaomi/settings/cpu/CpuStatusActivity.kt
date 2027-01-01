@@ -90,6 +90,8 @@ class CpuStatusFragment : PreferenceFragmentCompat() {
             groups.addPreference(statusRow().apply { setTitle(R.string.cpu_status_unavailable) })
         }
         val frequencyFormat = NumberFormat.getNumberInstance(resources.configuration.locales[0])
+        fun mhz(khz: Long) = frequencyFormat.format(khz / 1000.0)
+        val unavailable = getString(R.string.cpu_status_unavailable)
         for (group in snapshot.groups) {
             groups.addPreference(statusRow().apply {
                 title = getString(R.string.cpu_status_online_list, group.cpus.joinToString())
@@ -98,10 +100,23 @@ class CpuStatusFragment : PreferenceFragmentCompat() {
                         add(getString(R.string.cpu_status_group_online,
                             group.cpus.count { it in onlineCpus }, group.cpus.size))
                     }
-                    group.maxFrequencyKhz?.let { khz ->
-                        add(getString(R.string.cpu_status_group_max, frequencyFormat.format(khz / 1000.0)))
+                    group.hardwareMaxKhz?.let {
+                        add(getString(R.string.cpu_status_group_max, mhz(it)))
                     }
-                }.joinToString("\n").ifEmpty { getString(R.string.cpu_status_unavailable) }
+                    group.driver?.let { add(getString(R.string.cpu_status_group_driver, it)) }
+                    add(getString(R.string.cpu_status_group_governor, group.governor ?: unavailable))
+                    val min = group.scalingMinKhz
+                    val max = group.scalingMaxKhz
+                    when {
+                        min != null && max != null && min <= max ->
+                            add(getString(R.string.cpu_status_group_scaling_range, mhz(min), mhz(max)))
+                        min != null && max == null ->
+                            add(getString(R.string.cpu_status_group_scaling_min, mhz(min)))
+                        min == null && max != null ->
+                            add(getString(R.string.cpu_status_group_scaling_max, mhz(max)))
+                        else -> add(getString(R.string.cpu_status_group_scaling_unavailable))
+                    }
+                }.joinToString("\n")
             })
         }
     }

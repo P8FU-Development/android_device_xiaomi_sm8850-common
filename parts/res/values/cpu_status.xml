@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="cpu_status_title">Processor status</string>
-    <string name="cpu_status_summary">Online cores and frequency groups</string>
+    <string name="cpu_status_summary">Online cores, governors and frequency limits</string>
     <string name="cpu_status_refresh">Refresh status</string>
     <string name="cpu_status_online">Cores online</string>
     <string name="cpu_status_online_count">%1$d of %2$d online · CPU %3$s</string>
@@ -10,6 +10,12 @@
     <string name="cpu_status_groups">Frequency groups</string>
     <string name="cpu_status_group_online">%1$d of %2$d online</string>
     <string name="cpu_status_group_max">Hardware maximum: %1$s MHz</string>
+    <string name="cpu_status_group_driver">Frequency driver: %1$s</string>
+    <string name="cpu_status_group_governor">Governor: %1$s</string>
+    <string name="cpu_status_group_scaling_range">Current limits: %1$s–%2$s MHz</string>
+    <string name="cpu_status_group_scaling_min">Current minimum: %1$s MHz</string>
+    <string name="cpu_status_group_scaling_max">Current maximum: %1$s MHz</string>
+    <string name="cpu_status_group_scaling_unavailable">Current limits unavailable</string>
     <string name="cpu_status_unavailable">Data unavailable</string>
     <string name="cpu_status_note">An online core can still be idle or temporarily parked by the scheduler.</string>
 </resources>
