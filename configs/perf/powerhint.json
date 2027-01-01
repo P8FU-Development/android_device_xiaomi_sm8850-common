@@ -1200,8 +1200,8 @@
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
-      "Node": "sysClassKgslKgsl3d0MaxPwrlevel",
-      "Value": "4",
+      "Node": "sysClassKgslKgsl3d0MinClockMhz",
+      "Value": "342",
       "Duration": 1000
     },
     {
