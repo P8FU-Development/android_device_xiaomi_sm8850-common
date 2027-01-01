@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="charging_status_title">Current status</string>
+    <string name="charging_status_power">Charging and power source</string>
+    <string name="charging_status_battery">Battery level and temperature</string>
+    <string name="charging_status_bypass">Bypass charging</string>
+    <string name="charging_status_pair">%1$s · %2$s</string>
+    <string name="charging_status_level">%1$d%%</string>
+    <string name="charging_status_temperature">%1$.1f °C</string>
+    <string name="charging_status_unavailable">Unavailable</string>
+    <string name="charging_status_charging">Charging</string>
+    <string name="charging_status_discharging">Discharging</string>
+    <string name="charging_status_not_charging">Not charging</string>
+    <string name="charging_status_full">Full</string>
+    <string name="charging_status_unplugged">Unplugged</string>
+    <string name="charging_status_wired">Wired power</string>
+    <string name="charging_status_wireless">Wireless power</string>
+    <string name="charging_status_dock">Dock power</string>
+    <string name="charging_status_bypass_on">Active</string>
+    <string name="charging_status_bypass_off">Inactive</string>
+</resources>

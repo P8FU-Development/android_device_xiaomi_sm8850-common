@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="charging_status_title">Текущее состояние</string>
+    <string name="charging_status_power">Зарядка и источник питания</string>
+    <string name="charging_status_battery">Уровень и температура батареи</string>
+    <string name="charging_status_bypass">Обходная зарядка</string>
+    <string name="charging_status_pair">%1$s · %2$s</string>
+    <string name="charging_status_level">%1$d%%</string>
+    <string name="charging_status_temperature">%1$.1f °C</string>
+    <string name="charging_status_unavailable">Нет данных</string>
+    <string name="charging_status_charging">Заряжается</string>
+    <string name="charging_status_discharging">Разряжается</string>
+    <string name="charging_status_not_charging">Не заряжается</string>
+    <string name="charging_status_full">Полный заряд</string>
+    <string name="charging_status_unplugged">Питание отключено</string>
+    <string name="charging_status_wired">Проводное питание</string>
+    <string name="charging_status_wireless">Беспроводное питание</string>
+    <string name="charging_status_dock">Питание от док-станции</string>
+    <string name="charging_status_bypass_on">Активна</string>
+    <string name="charging_status_bypass_off">Неактивна</string>
+</resources>

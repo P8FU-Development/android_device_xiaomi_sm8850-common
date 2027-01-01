@@ -9,6 +9,24 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/charging_settings_title">
 
+    <PreferenceCategory android:title="@string/charging_status_title">
+        <Preference
+            android:key="charging_status_power"
+            android:title="@string/charging_status_power"
+            android:summary="@string/charging_status_unavailable"
+            android:selectable="false" />
+        <Preference
+            android:key="charging_status_battery"
+            android:title="@string/charging_status_battery"
+            android:summary="@string/charging_status_unavailable"
+            android:selectable="false" />
+        <Preference
+            android:key="charging_status_bypass"
+            android:title="@string/charging_status_bypass"
+            android:summary="@string/charging_status_unavailable"
+            android:selectable="false" />
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/charging_limit_title">
         <SwitchPreferenceCompat
             android:key="charging_limit_enabled"

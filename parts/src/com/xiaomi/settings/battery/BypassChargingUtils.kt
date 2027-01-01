@@ -37,7 +37,7 @@ object BypassChargingUtils {
     private fun resolveNode(): File =
         if (PRIMARY_NODE.exists()) PRIMARY_NODE else FALLBACK_NODE
 
-    private fun prefs(context: Context) =
+    internal fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun isSupported(): Boolean {
@@ -45,32 +45,33 @@ object BypassChargingUtils {
         return node.exists() && node.canWrite()
     }
 
-    /*
-     * The MCA voter reports the *last* client that voted as the effective
-     * client, not the client that decided the result (see mca_vote_and() and
-     * mca_vote_or() in mca_voter.c).  The sysfs readback therefore cannot tell
-     * us whether our own "bypass" vote is still active, so keep the state here
-     * and only use the node for writes.
-     */
-    fun isBypassEnabled(context: Context): Boolean {
-        // The kernel reports this client's own vote, even when another voter
-        // independently pauses charging. Older kernels use the saved state.
-        try {
-            if (BYPASS_STATUS_NODE.canRead()) {
-                val value = BYPASS_STATUS_NODE.readText().trim()
-                if (value == "0" || value == "1") {
-                    val enabled = value == "1"
-                    if (prefs(context).getBoolean(KEY_ENABLED, false) != enabled) {
-                        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
-                    }
-                    return enabled
-                }
+    // Unlike charge_enable, this node reports the bypass client's own vote.
+    internal fun readKernelBypassVote(): Boolean? = try {
+        if (BYPASS_STATUS_NODE.canRead()) {
+            when (BYPASS_STATUS_NODE.readText().trim()) {
+                "0" -> false
+                "1" -> true
+                else -> null
             }
-        } catch (e: IOException) {
-            Log.w(TAG, "Could not read bypass vote", e)
-        } catch (e: SecurityException) {
-            Log.w(TAG, "Permission denied reading bypass vote", e)
+        } else {
+            null
         }
+    } catch (e: IOException) {
+        Log.w(TAG, "Could not read bypass vote", e)
+        null
+    } catch (e: SecurityException) {
+        Log.w(TAG, "Permission denied reading bypass vote", e)
+        null
+    }
+
+    fun isBypassEnabled(context: Context): Boolean {
+        readKernelBypassVote()?.let { enabled ->
+            if (prefs(context).getBoolean(KEY_ENABLED, false) != enabled) {
+                prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
+            }
+            return enabled
+        }
+        // Older kernels only report the aggregate charge_enable result.
         if (!prefs(context).getBoolean(KEY_ENABLED, false)) return false
 
         // Our vote is 0, so charging can only be reported as enabled on every

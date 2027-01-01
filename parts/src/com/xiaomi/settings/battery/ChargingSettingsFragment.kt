@@ -8,6 +8,12 @@
 
 package com.xiaomi.settings.battery
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
+import android.os.BatteryManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -24,6 +30,19 @@ class ChargingSettingsFragment :
     SettingsBasePreferenceFragment(), Preference.OnPreferenceChangeListener {
 
     private val mainHandler = Handler(Looper.getMainLooper())
+    private var statusGeneration = 0
+    private val powerStatus by lazy { findPreference<Preference>("charging_status_power")!! }
+    private val batteryStatus by lazy { findPreference<Preference>("charging_status_battery")!! }
+    private val bypassStatus by lazy { findPreference<Preference>("charging_status_bypass")!! }
+    private val bypassListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+        refreshBypassStatus()
+    }
+    private val batteryReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            updateBatteryStatus(intent)
+            refreshBypassStatus()
+        }
+    }
 
     companion object {
         // Keep pending writes and subsequent screen refreshes ordered across
@@ -65,6 +84,75 @@ class ChargingSettingsFragment :
         cutoffPref.value = current.toString()
         cutoffPref.isEnabled = ChargingThermalUtils.isSupported()
         cutoffPref.onPreferenceChangeListener = this
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val context = requireContext()
+        BypassChargingUtils.prefs(context).registerOnSharedPreferenceChangeListener(bypassListener)
+        context.registerReceiver(
+            batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED,
+        )
+        refreshBypassStatus()
+    }
+
+    override fun onStop() {
+        val context = requireContext()
+        context.unregisterReceiver(batteryReceiver)
+        BypassChargingUtils.prefs(context).unregisterOnSharedPreferenceChangeListener(bypassListener)
+        statusGeneration++
+        super.onStop()
+    }
+
+    private fun updateBatteryStatus(intent: Intent) {
+        val status = when (intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)) {
+            BatteryManager.BATTERY_STATUS_CHARGING -> R.string.charging_status_charging
+            BatteryManager.BATTERY_STATUS_DISCHARGING -> R.string.charging_status_discharging
+            BatteryManager.BATTERY_STATUS_NOT_CHARGING -> R.string.charging_status_not_charging
+            BatteryManager.BATTERY_STATUS_FULL -> R.string.charging_status_full
+            else -> R.string.charging_status_unavailable
+        }
+        val source = when (intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)) {
+            0 -> R.string.charging_status_unplugged
+            BatteryManager.BATTERY_PLUGGED_AC, BatteryManager.BATTERY_PLUGGED_USB ->
+                R.string.charging_status_wired
+            BatteryManager.BATTERY_PLUGGED_WIRELESS -> R.string.charging_status_wireless
+            BatteryManager.BATTERY_PLUGGED_DOCK -> R.string.charging_status_dock
+            else -> R.string.charging_status_unavailable
+        }
+        powerStatus.summary = getString(R.string.charging_status_pair, getString(status), getString(source))
+
+        val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val temp = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+        val present = intent.getBooleanExtra(BatteryManager.EXTRA_PRESENT, false)
+        val levelText = if (present && scale > 0 && level in 0..scale) {
+            getString(R.string.charging_status_level, (level * 100L / scale).toInt())
+        } else {
+            getString(R.string.charging_status_unavailable)
+        }
+        val temperatureText = if (present && temp != Int.MIN_VALUE) {
+            getString(R.string.charging_status_temperature, temp / 10.0)
+        } else {
+            getString(R.string.charging_status_unavailable)
+        }
+        batteryStatus.summary = getString(R.string.charging_status_pair, levelText, temperatureText)
+    }
+
+    private fun refreshBypassStatus() {
+        val generation = ++statusGeneration
+        ioExecutor.execute {
+            val vote = BypassChargingUtils.readKernelBypassVote()
+            mainHandler.post {
+                if (generation == statusGeneration && isAdded) {
+                    bypassStatus.setSummary(when (vote) {
+                        true -> R.string.charging_status_bypass_on
+                        false -> R.string.charging_status_bypass_off
+                        null -> R.string.charging_status_unavailable
+                    })
+                }
+            }
+        }
     }
 
     override fun onResume() {
