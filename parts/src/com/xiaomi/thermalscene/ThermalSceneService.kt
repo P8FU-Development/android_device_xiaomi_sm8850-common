@@ -44,12 +44,22 @@ class ThermalSceneService : Service() {
     private val sceneCache = mutableMapOf<String, Scene>()
     private var cameraPackages: Set<String>? = null
     private var registered = false
+    private var taskListenerRegistered = false
+    private val state by lazy { getSharedPreferences("scene_status", MODE_PRIVATE) }
+
+    private val foregroundRunnable = Runnable {
+        if (registered && screenOn && power.isInteractive && isAutomatic()) {
+            topPackage = queryTopPackage()
+            apply()
+        }
+    }
 
     private val taskListener = object : TaskStackListener() {
         override fun onTaskStackChanged() {
-            handler.post {
-                topPackage = queryTopPackage()
-                scheduleApply()
+            synchronized(foregroundRunnable) {
+                // Coalesce task events before making the foreground Binder query.
+                handler.removeCallbacks(foregroundRunnable)
+                handler.postDelayed(foregroundRunnable, APP_DEBOUNCE_MS)
             }
         }
     }
@@ -57,8 +67,10 @@ class ThermalSceneService : Service() {
     private val stateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                Intent.ACTION_SCREEN_ON -> screenOn = true
-                Intent.ACTION_SCREEN_OFF -> screenOn = false
+                Intent.ACTION_SCREEN_ON, Intent.ACTION_SCREEN_OFF -> {
+                    screenOn = power.isInteractive
+                    updateForegroundTracking()
+                }
                 Intent.ACTION_POWER_CONNECTED -> charging = true
                 Intent.ACTION_POWER_DISCONNECTED -> charging = false
             }
@@ -103,6 +115,8 @@ class ThermalSceneService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         handler.post {
+            screenOn = power.isInteractive
+            updateForegroundTracking()
             lastScene = null
             scheduleApply(0L)
         }
@@ -121,7 +135,6 @@ class ThermalSceneService : Service() {
         charging = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
             ?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)?.let { it != 0 } ?: false
         audioMode = audio.mode
-        topPackage = queryTopPackage()
 
         val stateFilter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON)
@@ -147,29 +160,43 @@ class ThermalSceneService : Service() {
         )
 
         audio.addOnModeChangedListener({ it.run() }, modeListener)
-        try {
-            ActivityTaskManager.getService().registerTaskStackListener(taskListener)
-        } catch (e: RemoteException) {
-            Log.e(TAG, "Failed to register task stack listener", e)
-        }
         registered = true
+        updateForegroundTracking()
         Log.i(TAG, "Started: top=$topPackage screenOn=$screenOn charging=$charging mode=$audioMode")
         scheduleApply(0L)
+    }
+
+    private fun updateForegroundTracking() {
+        val enabled = registered && screenOn && isAutomatic()
+        setTaskListenerEnabled(enabled)
+        handler.removeCallbacks(foregroundRunnable)
+        topPackage = if (enabled) queryTopPackage() else null
+    }
+
+    private fun setTaskListenerEnabled(enabled: Boolean) {
+        if (taskListenerRegistered == enabled) return
+        try {
+            val manager = ActivityTaskManager.getService()
+            if (enabled) {
+                manager.registerTaskStackListener(taskListener)
+            } else {
+                manager.unregisterTaskStackListener(taskListener)
+            }
+            taskListenerRegistered = enabled
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to set task stack listener enabled=$enabled", e)
+        }
     }
 
     private fun unregister() {
         if (!registered) return
         registered = false
         handler.removeCallbacks(applyRunnable)
+        updateForegroundTracking()
         unregisterReceiver(stateReceiver)
         unregisterReceiver(packageReceiver)
         unregisterReceiver(userUnlockedReceiver)
         audio.removeOnModeChangedListener(modeListener)
-        try {
-            ActivityTaskManager.getService().unregisterTaskStackListener(taskListener)
-        } catch (e: RemoteException) {
-            Log.e(TAG, "Failed to unregister task stack listener", e)
-        }
     }
 
     private fun scheduleApply(delayMs: Long = APP_DEBOUNCE_MS) {
@@ -184,14 +211,14 @@ class ThermalSceneService : Service() {
             Log.i(TAG, "Scene ${lastScene ?: "?"} -> $scene (top=$topPackage screenOn=$screenOn " +
                 "charging=$charging mode=$audioMode)")
             lastScene = scene
-            getSharedPreferences("scene_status", MODE_PRIVATE).edit()
-                .putString("scene", scene.name).apply()
+            state.edit().putString("scene", scene.name).apply()
         }
     }
 
+    private fun isAutomatic(): Boolean = state.getBoolean("automatic", true)
+
     private fun pickScene(): Scene {
-        val state = getSharedPreferences("scene_status", MODE_PRIVATE)
-        if (!state.getBoolean("automatic", true)) {
+        if (!isAutomatic()) {
             return Scene.values().firstOrNull { it.name == state.getString("manual_scene", null) }
                 ?: Scene.NORMAL
         }
