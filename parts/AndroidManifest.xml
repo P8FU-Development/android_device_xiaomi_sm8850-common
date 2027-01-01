@@ -88,6 +88,9 @@
         <activity android:name=".audio.MiSoundSettingsActivity" android:configChanges="orientation|screenSize" android:exported="true" android:label="@string/misound_title">
         </activity>
 
+        <activity android:name=".audio.ClearSpeakerActivity" android:exported="false"
+            android:label="@string/clear_speaker_title" />
+
         <activity android:name=".esim.EsimSettingsActivity" android:configChanges="orientation|screenSize" android:enabled="false" android:exported="true" android:permission="android.permission.MODIFY_PHONE_STATE" android:label="@string/esim_settings_title">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />

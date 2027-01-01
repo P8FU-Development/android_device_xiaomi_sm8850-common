@@ -14,6 +14,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.android.settingslib.collapsingtoolbar.R as SettingsLibR
+import com.xiaomi.settings.audio.ClearSpeakerActivity
 import com.xiaomi.settings.audio.MiSoundSettingsActivity
 import com.xiaomi.settings.battery.ChargingSettingsActivity
 import com.xiaomi.settings.touch.TouchSettingsActivity
@@ -55,6 +56,8 @@ class DeviceSettingsFragment : PreferenceFragmentCompat() {
             "com.llsl.viper4android.ui.MainActivity")
         addPage(sound, R.string.device_dolby_title, R.string.device_dolby_summary,
             R.drawable.device_sound, "org.lunaris.dolby", "org.lunaris.dolby.ui.DolbyActivity")
+        addPage(sound, R.string.clear_speaker_title, R.string.clear_speaker_summary,
+            R.drawable.device_sound, requireContext().packageName, ClearSpeakerActivity::class.java.name)
 
         val power = group(R.string.device_power_group)
         addPage(power, R.string.charging_settings_title, R.string.device_charge_summary,

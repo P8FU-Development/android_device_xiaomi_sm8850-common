@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="clear_speaker_title">Очистка динамика</string>
+    <string name="clear_speaker_summary">Воспроизвести сигнал очистки в течение 30 секунд</string>
+    <string name="clear_speaker_start">Начать очистку</string>
+    <string name="clear_speaker_stop">Остановить очистку</string>
+    <string name="clear_speaker_preparing">Проверяем вывод звука…</string>
+    <string name="clear_speaker_remaining">Осталось секунд: %1$d</string>
+    <string name="clear_speaker_finished">Цикл очистки завершён</string>
+    <string name="clear_speaker_stopped">Очистка остановлена</string>
+    <string name="clear_speaker_wrong_output">Выберите динамик телефона для вывода медиа и повторите попытку</string>
+    <string name="clear_speaker_audio_busy">Звук занят. Повторите после звонка или другого воспроизведения.</string>
+    <string name="clear_speaker_muted">Увеличьте громкость медиа и повторите попытку</string>
+    <string name="clear_speaker_error">Не удалось воспроизвести сигнал очистки</string>
+    <string name="clear_speaker_instructions">Сигнал может помочь удалить лёгкие загрязнения из решётки динамика. Направьте решётку вниз и начните с комфортной громкости медиа. Очистку можно остановить в любой момент. Она также остановится при выходе с экрана или смене вывода звука.</string>
+</resources>

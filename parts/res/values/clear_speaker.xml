@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="clear_speaker_title">Speaker cleaning</string>
+    <string name="clear_speaker_summary">Play a cleaning tone for 30 seconds</string>
+    <string name="clear_speaker_start">Start cleaning</string>
+    <string name="clear_speaker_stop">Stop cleaning</string>
+    <string name="clear_speaker_preparing">Checking the audio output…</string>
+    <string name="clear_speaker_remaining">Seconds remaining: %1$d</string>
+    <string name="clear_speaker_finished">Cleaning cycle finished</string>
+    <string name="clear_speaker_stopped">Cleaning stopped</string>
+    <string name="clear_speaker_wrong_output">Select the phone speaker as the media output and try again</string>
+    <string name="clear_speaker_audio_busy">Audio is busy. Try again after the call or other audio ends.</string>
+    <string name="clear_speaker_muted">Turn up the media volume and try again</string>
+    <string name="clear_speaker_error">Could not play the cleaning tone</string>
+    <string name="clear_speaker_instructions">This tone may help loosen light dust in the speaker grille. Point the grille down and start at a comfortable media volume. You can stop at any time. The tone stops automatically if you leave this screen or switch audio outputs.</string>
+</resources>
