@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="memory_status_title">Состояние памяти</string>
+    <string name="memory_status_summary">ОЗУ, подкачка и сжатие zRAM</string>
+    <string name="memory_status_ram">Оперативная память</string>
+    <string name="memory_status_ram_total">ОЗУ в распоряжении ядра</string>
+    <string name="memory_status_ram_available">Доступно сейчас</string>
+    <string name="memory_status_swap">Подкачка</string>
+    <string name="memory_status_swap_usage">Использование подкачки</string>
+    <string name="memory_status_swap_used">Занято %1$s из %2$s</string>
+    <string name="memory_status_swap_total">Объём: %1$s · Данные об использовании недоступны</string>
+    <string name="memory_status_swap_off">Подкачка не активна</string>
+    <string name="memory_status_zram">zRAM (zram0)</string>
+    <string name="memory_status_algorithm">Алгоритм сжатия</string>
+    <string name="memory_status_original">Размер исходных данных</string>
+    <string name="memory_status_compressed">Размер сжатых данных</string>
+    <string name="memory_status_zram_ram">ОЗУ выделено для zRAM</string>
+    <string name="memory_status_ratio">Коэффициент сжатия</string>
+    <string name="memory_status_ratio_value">%1$s×</string>
+</resources>

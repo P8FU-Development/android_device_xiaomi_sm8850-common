@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="memory_status_title">Memory status</string>
+    <string name="memory_status_summary">RAM, swap and zRAM compression</string>
+    <string name="memory_status_ram">RAM</string>
+    <string name="memory_status_ram_total">RAM available to the kernel</string>
+    <string name="memory_status_ram_available">Available now</string>
+    <string name="memory_status_swap">Swap</string>
+    <string name="memory_status_swap_usage">Swap usage</string>
+    <string name="memory_status_swap_used">%1$s of %2$s used</string>
+    <string name="memory_status_swap_total">Capacity: %1$s · Usage unavailable</string>
+    <string name="memory_status_swap_off">Swap is not active</string>
+    <string name="memory_status_zram">zRAM (zram0)</string>
+    <string name="memory_status_algorithm">Compression algorithm</string>
+    <string name="memory_status_original">Original data size</string>
+    <string name="memory_status_compressed">Compressed data size</string>
+    <string name="memory_status_zram_ram">RAM allocated by zRAM</string>
+    <string name="memory_status_ratio">Compression ratio</string>
+    <string name="memory_status_ratio_value">%1$s×</string>
+</resources>
