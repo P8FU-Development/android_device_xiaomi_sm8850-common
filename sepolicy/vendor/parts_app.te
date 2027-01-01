@@ -8,3 +8,4 @@ allow parts_app vendor_sysfs_qcom_battery:dir search;
 allow parts_app vendor_sysfs_smart_charge_control:file { getattr open read write };
 allow parts_app vendor_sysfs_bypass_active:file { getattr open read };
 allow parts_app vendor_sysfs_lineage_charge_enable:file getattr;
+allow parts_app vendor_sysfs_xiaomi_gpu_status:file { getattr open read };

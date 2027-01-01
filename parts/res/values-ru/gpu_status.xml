@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="gpu_status_title">Состояние GPU</string>
+    <string name="gpu_status_summary">Частота, загрузка и температура графики</string>
+    <string name="gpu_status_model">Модель GPU</string>
+    <string name="gpu_status_clock">Выбранная частота</string>
+    <string name="gpu_status_busy">Загрузка по последнему замеру</string>
+    <string name="gpu_status_temperature">Температура</string>
+    <string name="gpu_status_min">Заданная минимальная частота</string>
+    <string name="gpu_status_max">Предел частоты по температуре и питанию</string>
+    <string name="gpu_status_clocks">Доступные частоты</string>
+    <string name="gpu_status_mhz">%1$s МГц</string>
+    <string name="gpu_status_celsius">%1$s °C</string>
+    <string name="gpu_status_note">Выбранная частота может отображаться даже при простое GPU. Показания обновляются при открытии страницы и по кнопке.</string>
+</resources>

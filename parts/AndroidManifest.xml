@@ -110,6 +110,7 @@
         </receiver>
 
         <activity android:name=".cpu.CpuStatusActivity" android:exported="false" android:label="@string/cpu_status_title" />
+        <activity android:name=".gpu.GpuStatusActivity" android:exported="false" android:label="@string/gpu_status_title" />
         <activity android:name="com.xiaomi.thermalscene.ThermalSettingsActivity" android:exported="true" android:theme="@android:style/Theme.DeviceDefault" android:label="@string/thermal_settings_title" />
         <activity android:name="com.xiaomi.thermalscene.ThermalAppsActivity" android:exported="false"
             android:label="@string/thermal_apps_title" />

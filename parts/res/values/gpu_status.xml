@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="gpu_status_title">GPU status</string>
+    <string name="gpu_status_summary">Graphics clock, load and temperature</string>
+    <string name="gpu_status_model">GPU model</string>
+    <string name="gpu_status_clock">Selected frequency</string>
+    <string name="gpu_status_busy">Load in last sample</string>
+    <string name="gpu_status_temperature">Temperature</string>
+    <string name="gpu_status_min">Minimum frequency setting</string>
+    <string name="gpu_status_max">Thermal and power frequency limit</string>
+    <string name="gpu_status_clocks">Available frequencies</string>
+    <string name="gpu_status_mhz">%1$s MHz</string>
+    <string name="gpu_status_celsius">%1$s °C</string>
+    <string name="gpu_status_note">The selected frequency can remain visible while the GPU is idle. Readings update when you open or refresh this page.</string>
+</resources>
