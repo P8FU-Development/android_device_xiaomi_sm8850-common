@@ -8,6 +8,11 @@
     <string name="thermal_apps_search_hint">Search apps or package names</string>
     <string name="thermal_apps_title">Per-app thermal scenes</string>
     <string name="thermal_apps_summary">Choose a scene for each app while automatic management is on.</string>
+    <string name="thermal_apps_custom_only">Only apps with a manual scene</string>
+    <string name="thermal_apps_loading">Loading apps…</string>
+    <string name="thermal_apps_load_failed">Could not load apps</string>
+    <string name="thermal_apps_no_matches">No apps match this search</string>
+    <string name="thermal_apps_no_custom">No apps have a manual scene</string>
     <string name="thermal_app_automatic">Automatic</string>
     <string name="thermal_select_scene_title">Choose thermal scene</string>
     <string name="thermal_scenarios_title">Automatic scenarios</string>

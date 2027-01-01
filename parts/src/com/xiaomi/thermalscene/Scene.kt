@@ -5,13 +5,18 @@
 
 package com.xiaomi.thermalscene
 
-enum class Scene(val config: Int) {
-    NORMAL(0),
-    PHONE(5),
-    NAVIGATION(10),
-    VIDEO(11),
-    VIDEOCHAT(14),
-    CAMERA(15),
-    MGAME(19),
-    CHARGE(27),
+import com.xiaomi.settings.R
+
+enum class Scene(val config: Int, val label: Int) {
+    NORMAL(0, R.string.scene_normal),
+    PHONE(5, R.string.scene_phone),
+    NAVIGATION(10, R.string.scene_navigation),
+    VIDEO(11, R.string.scene_video),
+    VIDEOCHAT(14, R.string.scene_videochat),
+    CAMERA(15, R.string.scene_camera),
+    MGAME(19, R.string.scene_game),
+    CHARGE(27, R.string.scene_charge),
 }
+
+internal fun sceneLabel(scene: String?): Int =
+    Scene.entries.firstOrNull { it.name == scene }?.label ?: R.string.scene_unknown

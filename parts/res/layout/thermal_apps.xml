@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:focusableInTouchMode="true">
+
+    <EditText
+        android:id="@+id/thermal_apps_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:hint="@string/thermal_apps_search_hint"
+        android:inputType="text"
+        android:maxLines="1" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/thermal_apps_custom_only"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingHorizontal="20dp"
+        android:text="@string/thermal_apps_custom_only" />
+
+    <TextView
+        android:id="@+id/thermal_apps_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:text="@string/thermal_apps_loading"
+        android:accessibilityLiveRegion="polite" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/thermal_apps_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
+        android:scrollbars="vertical" />
+</LinearLayout>

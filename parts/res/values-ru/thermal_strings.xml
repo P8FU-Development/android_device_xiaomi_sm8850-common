@@ -8,6 +8,11 @@
     <string name="thermal_apps_search_hint">Поиск приложений или имён пакетов</string>
     <string name="thermal_apps_title">Режимы для приложений</string>
     <string name="thermal_apps_summary">Выберите режим для каждого приложения при автоматическом управлении.</string>
+    <string name="thermal_apps_custom_only">Только с ручным режимом</string>
+    <string name="thermal_apps_loading">Загружаем приложения…</string>
+    <string name="thermal_apps_load_failed">Не удалось загрузить приложения</string>
+    <string name="thermal_apps_no_matches">По этому запросу ничего не найдено</string>
+    <string name="thermal_apps_no_custom">Нет приложений с ручным режимом</string>
     <string name="thermal_app_automatic">Автоматически</string>
     <string name="thermal_select_scene_title">Выберите температурный режим</string>
     <string name="thermal_scenarios_title">Автоматические сценарии</string>
