@@ -19,6 +19,7 @@
         android:id="@+id/thermal_apps_custom_only"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@null"
         android:minHeight="48dp"
         android:paddingHorizontal="20dp"
         android:text="@string/thermal_apps_custom_only" />
