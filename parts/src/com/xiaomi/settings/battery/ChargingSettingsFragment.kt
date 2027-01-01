@@ -62,6 +62,8 @@ class ChargingSettingsFragment :
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.settings_charging, rootKey)
+        // FooterPreference defaults to the end of the screen regardless of XML order.
+        findPreference<Preference>("charging_temp_cutoff_info")!!.order = 2
         cutoffPref.setWidgetLayoutResource(R.layout.preference_widget_chevron)
 
         val ctx = requireContext()

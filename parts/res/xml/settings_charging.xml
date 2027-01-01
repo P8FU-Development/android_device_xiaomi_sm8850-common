@@ -9,7 +9,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/charging_settings_title">
 
-    <PreferenceCategory android:title="@string/charging_limit_title">
+    <PreferenceCategory android:order="0" android:title="@string/charging_limit_title">
         <SwitchPreferenceCompat
             android:key="charging_limit_enabled"
             android:persistent="false"
@@ -25,6 +25,7 @@
     </PreferenceCategory>
 
     <ListPreference
+        android:order="1"
         android:key="charging_temp_cutoff"
         android:persistent="false"
         android:title="@string/charging_temp_cutoff_control_title"
@@ -35,10 +36,11 @@
         android:defaultValue="0" />
 
     <com.android.settingslib.widget.FooterPreference
+        android:key="charging_temp_cutoff_info"
         android:title="@string/charging_temp_cutoff_info"
         android:selectable="false" />
 
-    <PreferenceCategory android:title="@string/charging_status_title">
+    <PreferenceCategory android:order="3" android:title="@string/charging_status_title">
         <Preference
             android:key="charging_status_power"
             android:title="@string/charging_status_power"
