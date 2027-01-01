@@ -13,6 +13,6 @@
     <string name="device_sound_summary">Звуковые профили и эквалайзер динамиков</string>
     <string name="device_viper_summary">Эквалайзер, звуковые эффекты и профили устройств</string>
     <string name="device_dolby_summary">Профили и звуковые эффекты Dolby</string>
-    <string name="device_charge_summary">Порог отключения зарядки по температуре</string>
+    <string name="device_charge_summary">Предел заряда и порог температуры</string>
     <string name="device_thermal_summary">Просмотр текущего автоматического режима</string>
 </resources>

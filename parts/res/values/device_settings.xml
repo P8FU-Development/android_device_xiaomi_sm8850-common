@@ -15,6 +15,6 @@
     <string name="device_dolby_title" translatable="false">Dolby Atmos</string>
     <string name="device_dolby_summary">Dolby audio profiles and effects</string>
     <string name="device_viper_summary">Equalizer, audio effects and device presets</string>
-    <string name="device_charge_summary">Set the charging temperature cutoff</string>
+    <string name="device_charge_summary">Set the charge and temperature limits</string>
     <string name="device_thermal_summary">View the active automatic thermal scene</string>
 </resources>

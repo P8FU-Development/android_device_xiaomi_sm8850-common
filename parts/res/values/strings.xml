@@ -26,6 +26,15 @@
     <string name="esim_in_use_message">Turn off your eSIM profile in SIM settings before switching back to the physical SIM card</string>
     <string name="esim_switch_failed">Could not switch SIM slot 2</string>
 
+    <!-- Charge limit, adapted from NullCode1337's Synkaeon change f1a8d83. -->
+    <string name="charging_settings_title">Charging settings</string>
+    <string name="charging_limit_title">Charge limit</string>
+    <string name="charging_limit_enabled_title">Limit charging</string>
+    <string name="charging_limit_enabled_summary">Pause charging at the selected battery level</string>
+    <string name="charging_limit_percent_title">Stop charging at</string>
+    <string name="charging_limit_percent_summary">%1$d%% (resumes at %2$d%%)</string>
+    <string name="charging_limit_info">Charging resumes when the battery falls 5 percentage points below the limit. Other charging controls and bypass can still pause charging.</string>
+
     <!-- Charging thermal cutoff -->
     <string name="charging_temp_cutoff_title">Charging cutoff temperature</string>
     <string name="charging_temp_cutoff_control_title">Battery temperature limit</string>

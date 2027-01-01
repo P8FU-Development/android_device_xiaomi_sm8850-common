@@ -667,6 +667,11 @@ subsystem mi_display
 
 # PowerInsight
 /dev/powerinsight         0660   system      system
+
+# Charging controls, including when the modules probe after post-fs-data.
+/sys/devices/platform/soc/soc:mca_charge_interface lineage_charge_enabled 0660 system system
+/sys/devices/platform/soc/soc:mca_charge_interface bypass_active 0440 system system
+/sys/devices/platform/soc/soc:smart_charge smart_chg 0660 system system
 # QPT
 /sys/devices/virtual/powercap/qpt/qpt\:*/*    name                  0440    root system
 /sys/devices/virtual/powercap/qpt/qpt\:*/*    energy_uj             0440    root system

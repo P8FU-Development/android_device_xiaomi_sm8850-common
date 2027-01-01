@@ -28,6 +28,7 @@ object BypassChargingUtils {
 
     private val PRIMARY_NODE = File("/sys/class/xm_power/charger/charge_interface/charge_enable")
     private val FALLBACK_NODE = File("/sys/devices/platform/soc/soc:mca_charge_interface/charge_enable")
+    private val BYPASS_STATUS_NODE = File("/sys/class/xm_power/charger/charge_interface/bypass_active")
     private val EFFECTIVE_CLIENT_REGEX = Regex("""eff_client:\S+\s+(-?\d+)""")
 
     @Volatile private var batteryMonitor: BroadcastReceiver? = null
@@ -52,6 +53,24 @@ object BypassChargingUtils {
      * and only use the node for writes.
      */
     fun isBypassEnabled(context: Context): Boolean {
+        // The kernel reports this client's own vote, even when another voter
+        // independently pauses charging. Older kernels use the saved state.
+        try {
+            if (BYPASS_STATUS_NODE.canRead()) {
+                val value = BYPASS_STATUS_NODE.readText().trim()
+                if (value == "0" || value == "1") {
+                    val enabled = value == "1"
+                    if (prefs(context).getBoolean(KEY_ENABLED, false) != enabled) {
+                        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
+                    }
+                    return enabled
+                }
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "Could not read bypass vote", e)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Permission denied reading bypass vote", e)
+        }
         if (!prefs(context).getBoolean(KEY_ENABLED, false)) return false
 
         // Our vote is 0, so charging can only be reported as enabled on every

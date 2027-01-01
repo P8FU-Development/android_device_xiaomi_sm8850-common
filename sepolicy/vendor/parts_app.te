@@ -4,3 +4,7 @@ allow parts_app vendor_sysfs_xm_power:lnk_file read;
 allow parts_app vendor_sysfs_mca_charge_cutoff:file { getattr open read write };
 get_prop(parts_app, vendor_novatek_dualdpu_ack_prop)
 allow parts_app vendor_sysfs_mca_charge_enable:file { getattr open read write };
+allow parts_app vendor_sysfs_qcom_battery:dir search;
+allow parts_app vendor_sysfs_smart_charge_control:file { getattr open read write };
+allow parts_app vendor_sysfs_bypass_active:file { getattr open read };
+allow parts_app vendor_sysfs_lineage_charge_enable:file getattr;

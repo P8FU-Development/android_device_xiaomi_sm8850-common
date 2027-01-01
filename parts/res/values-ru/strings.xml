@@ -25,6 +25,13 @@
     <string name="esim_in_use_title">eSIM используется</string>
     <string name="esim_in_use_message">Отключите профиль eSIM в настройках SIM перед переходом на физическую SIM-карту</string>
     <string name="esim_switch_failed">Не удалось переключить второй слот SIM</string>
+    <string name="charging_settings_title">Настройки зарядки</string>
+    <string name="charging_limit_title">Предел заряда</string>
+    <string name="charging_limit_enabled_title">Ограничивать заряд</string>
+    <string name="charging_limit_enabled_summary">Приостанавливать зарядку при выбранном уровне батареи</string>
+    <string name="charging_limit_percent_title">Остановить зарядку на</string>
+    <string name="charging_limit_percent_summary">%1$d%% (возобновление при %2$d%%)</string>
+    <string name="charging_limit_info">Зарядка возобновится, когда уровень упадёт на 5 процентных пунктов ниже предела. Другие средства управления зарядкой и обходная зарядка также могут её приостанавливать.</string>
     <string name="charging_temp_cutoff_title">Температура зарядки</string>
     <string name="charging_temp_cutoff_control_title">Порог температуры батареи</string>
     <string name="charging_temp_cutoff_summary">Целевая температура батареи при быстрой зарядке</string>

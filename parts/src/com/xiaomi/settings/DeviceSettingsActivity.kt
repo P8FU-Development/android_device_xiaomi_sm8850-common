@@ -57,7 +57,7 @@ class DeviceSettingsFragment : PreferenceFragmentCompat() {
             R.drawable.device_sound, "org.lunaris.dolby", "org.lunaris.dolby.ui.DolbyActivity")
 
         val power = group(R.string.device_power_group)
-        addPage(power, R.string.charging_temp_cutoff_title, R.string.device_charge_summary,
+        addPage(power, R.string.charging_settings_title, R.string.device_charge_summary,
             R.drawable.device_charge, requireContext().packageName, ChargingSettingsActivity::class.java.name)
         addPage(power, R.string.device_thermal_title, R.string.device_thermal_summary,
             R.drawable.device_thermal, requireContext().packageName,

@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-FileCopyrightText: 2026 NullCode1337
+     Charge limit controls adapted from Synkaeon-Devices commit f1a8d83.
      SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:title="@string/charging_temp_cutoff_title">
+    android:title="@string/charging_settings_title">
+
+    <PreferenceCategory android:title="@string/charging_limit_title">
+        <SwitchPreferenceCompat
+            android:key="charging_limit_enabled"
+            android:persistent="false"
+            android:title="@string/charging_limit_enabled_title"
+            android:summary="@string/charging_limit_enabled_summary" />
+        <androidx.preference.SeekBarPreference
+            android:key="charging_limit_percent"
+            android:persistent="false"
+            android:title="@string/charging_limit_percent_title" />
+        <com.android.settingslib.widget.FooterPreference
+            android:title="@string/charging_limit_info"
+            android:selectable="false" />
+    </PreferenceCategory>
 
     <ListPreference
         android:key="charging_temp_cutoff"

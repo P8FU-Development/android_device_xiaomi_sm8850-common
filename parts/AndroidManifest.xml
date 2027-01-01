@@ -84,7 +84,7 @@
             <meta-data android:name="com.android.settings.summary" android:value="@string/esim_settings_summary" />
         </activity>
 
-        <activity android:name=".battery.ChargingSettingsActivity" android:configChanges="orientation|screenSize" android:exported="true" android:label="@string/charging_temp_cutoff_title">
+        <activity android:name=".battery.ChargingSettingsActivity" android:configChanges="orientation|screenSize" android:exported="true" android:label="@string/charging_settings_title">
         </activity>
     <receiver android:name="com.xiaomi.thermalscene.BootCompletedReceiver" android:exported="true" android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
             <intent-filter>

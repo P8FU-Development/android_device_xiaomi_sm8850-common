@@ -76,3 +76,6 @@ type vendor_sysfs_discard_max_bytes, fs_type, sysfs_type;
 type vendor_sysfs_mca_charge_cutoff, fs_type, sysfs_type;
 type vendor_sysfs_ufs_clkscale, fs_type, sysfs_type;
 type vendor_sysfs_mca_charge_enable, fs_type, sysfs_type;
+type vendor_sysfs_smart_charge_control, fs_type, sysfs_type;
+type vendor_sysfs_lineage_charge_enable, fs_type, sysfs_type;
+type vendor_sysfs_bypass_active, fs_type, sysfs_type;

@@ -1,3 +1,6 @@
 allow hal_lineage_health_default vendor_sysfs_xm_power:dir search;
 allow hal_lineage_health_default vendor_sysfs_qcom_battery:dir search;
 allow hal_lineage_health_default vendor_sysfs_qcom_battery:file rw_file_perms;
+allow hal_lineage_health_default vendor_sysfs_xm_power:lnk_file read;
+allow hal_lineage_health_default vendor_sysfs_lineage_charge_enable:file { getattr open read write };
+allow hal_lineage_health_default vendor_sysfs_smart_charge_control:file rw_file_perms;

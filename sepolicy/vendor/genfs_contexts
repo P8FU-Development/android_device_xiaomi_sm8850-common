@@ -2,6 +2,7 @@
 genfscon sysfs /devices/platform/soc/soc:mca_business_battery/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:mca_business_charger/power_supply/wireless u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:smart_charge u:object_r:vendor_sysfs_qcom_battery:s0
+genfscon sysfs /devices/platform/soc/soc:smart_charge/smart_chg u:object_r:vendor_sysfs_smart_charge_control:s0
 genfscon sysfs /class/qcom-battery u:object_r:vendor_sysfs_qcom_battery:s0
 
 # Camera
@@ -22,6 +23,8 @@ genfscon sysfs /devices/platform/soc/soc:mca_bmd u:object_r:vendor_sysfs_xm_powe
 genfscon sysfs /devices/platform/soc/soc:mca_business_charger u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_charge_interface u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_charge_interface/charge_enable u:object_r:vendor_sysfs_mca_charge_enable:s0
+genfscon sysfs /devices/platform/soc/soc:mca_charge_interface/lineage_charge_enabled u:object_r:vendor_sysfs_lineage_charge_enable:s0
+genfscon sysfs /devices/platform/soc/soc:mca_charge_interface/bypass_active u:object_r:vendor_sysfs_bypass_active:s0
 genfscon sysfs /devices/platform/soc/soc:mca_charger_thermal u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_charger_thermal/charge_temp_cutoff u:object_r:vendor_sysfs_mca_charge_cutoff:s0
 genfscon sysfs /devices/platform/soc/soc:mca_strategy_basic_wireless_class u:object_r:vendor_sysfs_xm_power:s0
