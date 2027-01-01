@@ -217,7 +217,9 @@ class ThermalSceneService : Service() {
             return Scene.NORMAL
         }
         @Suppress("DEPRECATION")
-        if (info.flags and ApplicationInfo.FLAG_IS_GAME != 0) return Scene.MGAME
+        if (info.flags and ApplicationInfo.FLAG_IS_GAME != 0 || pkg in thermalGamePackages) {
+            return Scene.MGAME
+        }
         return when (info.category) {
             ApplicationInfo.CATEGORY_GAME -> Scene.MGAME
             ApplicationInfo.CATEGORY_VIDEO -> Scene.VIDEO
