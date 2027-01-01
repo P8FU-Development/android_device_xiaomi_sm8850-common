@@ -21,6 +21,7 @@
     <string name="touch_display_refresh_rate_title">Частота обновления экрана</string>
     <string name="touch_display_refresh_rate_hz">%1$.1f Гц</string>
     <string name="touch_tools_title">Инструменты</string>
+    <string name="touch_sampling_warning">Повышенная частота опроса может увеличить расход батареи. Частота обновления экрана настраивается отдельно.</string>
     <string name="touch_orientation_title">Учитывать поворот экрана</string>
     <string name="touch_orientation_summary">Передавать ориентацию экрана фильтру краевых касаний. Уровень фильтрации не меняется.</string>
     <string name="touch_reapply_title">Применить выбранный режим заново</string>

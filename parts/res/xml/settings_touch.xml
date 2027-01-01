@@ -14,17 +14,6 @@
         android:summary="@string/touch_high_sampling_rate_summary"
         android:enabled="false" />
 
-    <PreferenceCategory android:title="@string/touch_status_title">
-        <Preference
-            android:key="touch_hardware_status"
-            android:title="@string/touch_hardware_status_title"
-            android:selectable="false" />
-        <Preference
-            android:key="touch_display_refresh_rate"
-            android:title="@string/touch_display_refresh_rate_title"
-            android:selectable="false" />
-    </PreferenceCategory>
-
     <PreferenceCategory android:title="@string/touch_tools_title">
         <SwitchPreferenceCompat
             android:key="touch_sync_panel_orientation"
@@ -36,20 +25,11 @@
             android:key="touch_test"
             android:title="@string/touch_test_title"
             android:summary="@string/touch_test_summary" />
-        <Preference
-            android:key="touch_reapply"
-            android:title="@string/touch_reapply_title"
-            android:summary="@string/touch_reapply_summary"
-            android:enabled="false" />
-        <Preference
-            android:key="touch_reset"
-            android:title="@string/touch_reset_title"
-            android:summary="@string/touch_reset_summary"
-            android:enabled="false" />
-        <Preference
-            android:key="touch_sampling_info"
-            android:title="@string/touch_sampling_info_title"
-            android:summary="@string/touch_sampling_info_link" />
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:title="@string/touch_sampling_warning"
+        android:icon="@drawable/ic_touch_warning"
+        android:selectable="false" />
 
 </PreferenceScreen>

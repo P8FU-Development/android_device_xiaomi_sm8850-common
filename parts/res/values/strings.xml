@@ -21,6 +21,7 @@
     <string name="touch_display_refresh_rate_title">Display refresh rate</string>
     <string name="touch_display_refresh_rate_hz">%1$.1f Hz</string>
     <string name="touch_tools_title">Tools</string>
+    <string name="touch_sampling_warning">High sampling may increase battery use. Display refresh rate is configured separately.</string>
     <string name="touch_orientation_title">Sync touch filter with screen rotation</string>
     <string name="touch_orientation_summary">Use the screen direction for the existing edge filter. Does not change its strength.</string>
     <string name="touch_reapply_title">Reapply selected mode</string>
