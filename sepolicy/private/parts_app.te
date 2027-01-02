@@ -8,6 +8,7 @@ allow parts_app activity_service:service_manager find;
 allow parts_app activity_task_service:service_manager find;
 allow parts_app audio_service:service_manager find;
 allow parts_app audioserver_service:service_manager find;
+allow parts_app mediametrics_service:service_manager find;
 allow parts_app netstats_service:service_manager find;
 allow parts_app gpu_service:service_manager find;
 allow parts_app hal_touchfeature_xiaomi_service:service_manager find;
